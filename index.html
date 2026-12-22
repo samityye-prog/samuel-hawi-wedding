@@ -30,18 +30,24 @@ button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px)
 .admin-panel{display:none;margin:22px auto 0;padding:18px;border:1px solid var(--line);text-align:left;background:#fffefa}.wish{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.wish strong{color:var(--olive)}.wish time{display:block;color:var(--muted);font:11px Arial,sans-serif;margin:5px 0}.small-note{font:12px/1.6 Arial,sans-serif;color:var(--muted);max-width:540px;margin:12px auto}.public-wishes{margin:18px auto;text-align:left}
 .music-note{max-width:500px;margin:0 auto;padding:20px;border:1px solid var(--line);background:rgba(237,240,232,.3);color:var(--muted);font:13px/1.7 Arial,sans-serif}
 .closing{color:var(--olive);font-style:italic;font-size:18px;margin:24px 0 4px}.footer{padding:28px;text-align:center;color:#958a78;font:9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.envelope-screen{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 15%,#e3eadc,#f6e8e6 65%,#f9f3ed);display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .8s,visibility .8s}.envelope-screen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
-.envelope-card{text-align:center;width:min(430px,100%)}.envelope-card .eyebrow{margin-bottom:24px}.envelope{height:270px;position:relative;background:#f8e9e6;border:1px solid #d8c4b6;box-shadow:0 22px 45px rgba(50,55,40,.16);cursor:pointer;overflow:hidden;transform:translateY(0);transition:transform .7s}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.6%,#e9d5d0 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.6%,#eddbd6 50%,transparent 50.5%);z-index:2}.envelope-flap{position:absolute;top:0;left:0;width:100%;height:55%;background:#f4e1dd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:3;border-top:1px solid #d8c4b6}.wax{position:absolute;z-index:4;left:50%;top:51%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#899477,#4f5d42 70%);border:3px solid #a6a889;color:#f4e8d6;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px #0002}.envelope-label{position:absolute;z-index:1;left:0;right:0;bottom:25px;color:#8d7d6e;font:9px Arial,sans-serif;letter-spacing:.25em}.envelope.opened .envelope-flap{transform:rotateX(180deg)}.envelope.opened{transform:translateY(15px) scale(.97)}.open-hint{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-top:24px}
+.envelope-screen{position:fixed;inset:0;z-index:50;background:#f8eeec;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .8s,visibility .8s}.envelope-screen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-card{text-align:center;width:min(430px,100vw);height:100%;display:flex;align-items:center;justify-content:center;position:relative}.envelope-card>.eyebrow,.open-hint{display:none}
+.envelope{width:100%;height:100%;max-height:900px;position:relative;aspect-ratio:9/18.5;background:#f8eeec;border:0;box-shadow:none;cursor:pointer;overflow:hidden;transform:translateY(0);transition:transform .75s,opacity .75s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.65%,#ead9d5 49.9%,#ead9d5 50.1%,transparent 50.35%),linear-gradient(215deg,transparent 49.65%,#ead9d5 49.9%,#ead9d5 50.1%,transparent 50.35%);z-index:2;pointer-events:none}
+.envelope-flap{position:absolute;top:0;left:0;width:100%;height:52%;background:#f6e7e4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .85s cubic-bezier(.2,.7,.2,1);z-index:3;border:0;filter:drop-shadow(0 1px 1px rgba(130,105,95,.12))}
+.wax{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#8c9678,#586747 68%,#46553b);border:3px solid #a4aa8b;color:#f4eee2;display:grid;place-items:center;font-size:23px;box-shadow:0 3px 8px rgba(47,54,39,.22);transition:transform .45s,opacity .35s}
+.envelope-label{position:absolute;z-index:1;left:0;right:0;bottom:7%;color:#b5a39c;font:8px Arial,sans-serif;letter-spacing:.24em}
+.envelope.opened .envelope-flap{transform:rotateX(178deg)}.envelope.opened .wax{transform:translate(-50%,-50%) scale(1.35);opacity:0}.envelope.opened{transform:scale(1.035);opacity:.25}
+@media(max-width:600px){.envelope-card{width:100vw}.envelope{height:100dvh;max-height:none;aspect-ratio:auto}.wax{width:62px;height:62px}}
+@media(min-width:601px){.envelope{height:min(92vh,820px);border:1px solid rgba(218,198,190,.35);box-shadow:0 18px 55px rgba(65,53,46,.08)}}
 @media(max-width:600px){.site-shell{margin:8px auto 20px;width:calc(100% - 12px)}.section{padding:43px 20px}.hero{min-height:600px}.hero-photo{height:340px}.details,.timeline{grid-template-columns:1fr}.map-frame{height:280px}.gallery-item img{height:150px}.topbar{padding:16px 18px 0}.script-name{font-size:68px}}
 </style></head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
  <div class="envelope-card">
-  <div class="eyebrow" data-en="A special invitation for you" data-am="ለእርስዎ ልዩ ግብዣ">A special invitation for you</div>
-  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation">
-   <div class="envelope-flap"></div><div class="wax">S♡H</div><div class="envelope-label">SAMUEL &amp; HAWI</div>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Tap the wax seal to open Samuel and Hawi's wedding invitation">
+   <div class="envelope-flap"></div><div class="wax">♡</div><div class="envelope-label">TAP THE SEAL TO OPEN</div>
   </div>
-  <div class="open-hint" data-en="Tap the seal to open" data-am="ግብዣውን ለመክፈት ማህተሙን ይንኩ">Tap the seal to open</div>
  </div>
 </div>
 <main class="site-shell"><div class="site-content">
