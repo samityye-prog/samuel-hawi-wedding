@@ -43,7 +43,8 @@ button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px)
 @media(max-width:600px){.site-shell{margin:8px auto 20px;width:calc(100% - 12px)}.section{padding:43px 20px}.hero{min-height:600px}.hero-photo{height:340px}.details,.timeline{grid-template-columns:1fr}.map-frame{height:280px}.gallery-item img{height:150px}.topbar{padding:16px 18px 0}.script-name{font-size:68px}}
 
 /* Elegant opening and scroll transitions */
-.envelope-screen{will-change:opacity,visibility;backdrop-filter:blur(0);}
+.envelope-screen{will-change:opacity,visibility;backdrop-filter:blur(0);touch-action:manipulation;}
+.envelope{touch-action:manipulation;}
 .envelope-screen.dismissed{transition:opacity 1.15s cubic-bezier(.22,.61,.36,1),visibility 1.15s;}
 .envelope{will-change:transform,opacity;}
 .envelope.opened{transform:translateY(-5vh) scale(1.08);opacity:0;filter:blur(2px);}
@@ -161,15 +162,29 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
 </script>
 <script>
 (function(){
- const screen=document.getElementById('envelopeScreen'),env=document.getElementById('envelope');
+ const screen=document.getElementById('envelopeScreen');
+ const env=document.getElementById('envelope');
+ if(!screen||!env)return;
  let invitationStarted=false;
  function openInvite(){
-  if(invitationStarted)return; invitationStarted=true;
+  if(invitationStarted)return;
+  invitationStarted=true;
   env.classList.add('opened');
-  setTimeout(()=>{screen.classList.add('dismissed');document.body.classList.add('invitation-open');},520);
-  setTimeout(()=>{screen.setAttribute('aria-hidden','true');screen.style.display='none';},1750);
+  // Reveal the invitation only after the flap has visibly started opening.
+  window.setTimeout(()=>{
+   screen.classList.add('dismissed');
+   document.body.classList.add('invitation-open');
+  },650);
+  window.setTimeout(()=>{
+   screen.setAttribute('aria-hidden','true');
+   screen.style.display='none';
+  },1900);
  }
- env.addEventListener('click',openInvite);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite()}});
+ // The entire envelope is tappable; this also works when the seal itself is tapped.
+ env.addEventListener('click',openInvite);
+ env.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}
+ });
  // Reveal each invitation section as it enters the screen, with a gentle stagger for its contents.
  document.body.classList.add('motion-ready');
  const motionSections=[...document.querySelectorAll('.site-content .section')];
