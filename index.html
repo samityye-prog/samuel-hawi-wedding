@@ -64,6 +64,36 @@ body.motion-ready .section-motion{opacity:0;transform:translateY(30px);transitio
 body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .section-motion:not(.in-view) .timeline-item,body.motion-ready .section-motion:not(.in-view) .gallery-item{opacity:0;transform:translateY(14px)}
 @media(max-width:600px){.site-shell{margin:8px auto 20px;width:calc(100% - 12px)}.section{padding:43px 20px}.hero{min-height:600px}.hero-photo{height:340px}.details,.timeline{grid-template-columns:1fr}.map-frame{height:280px}.gallery-item img{height:150px}.topbar{padding:16px 18px 0}.script-name{font-size:68px}}
 
+/* Refined cover: smaller envelope, new sage-and-champagne palette, gentle motion */
+.envelope-screen{background:radial-gradient(ellipse at 50% 8%,#738477 0%,#344b45 48%,#1d302e 100%)}
+.envelope-screen:before{border-color:rgba(226,205,157,.48)}
+.envelope-card{width:min(560px,100%);min-height:0;max-height:calc(100dvh - 28px);padding:clamp(46px,7vh,66px) clamp(20px,5vw,44px) 24px;border-color:rgba(226,205,157,.78);background:linear-gradient(145deg,rgba(246,242,224,.18),rgba(21,48,43,.34));box-shadow:0 24px 70px rgba(0,0,0,.3);animation:coverFloat 6s ease-in-out infinite}
+.envelope-card:before{border-color:rgba(226,205,157,.46)}
+.envelope-card:after{background:rgba(220,205,157,.17)}
+.envelope-intro{color:#f1e7ce;margin:8px 0 14px}
+.cover-ornament{color:#e0c58c;font-size:28px;margin:0 0 12px;animation:ornamentDrift 5s ease-in-out infinite}
+.cover-names{font-size:clamp(54px,10vw,78px);color:#fffdf4}
+.cover-amp{color:#e3c98f;font-size:23px}
+.cover-title{color:#e6ce9c;font-size:clamp(27px,5vw,36px);margin:12px 0 6px}
+.cover-date{color:#f7f1e4;margin:0 0 16px;font-size:10px;letter-spacing:.2em}
+.cover-rule{margin:0 auto 16px;background:linear-gradient(90deg,transparent,#e1c78f,transparent)}
+.envelope{width:min(230px,58vw);height:clamp(104px,25vw,128px);margin:0 auto 0;background:linear-gradient(145deg,#71877a,#3d5c51);border-color:rgba(229,207,157,.9);box-shadow:0 14px 28px rgba(0,0,0,.28);animation:envelopeFloat 4.8s ease-in-out infinite}
+.envelope:before{background:linear-gradient(145deg,#91a493,#526e60)}
+.envelope-flap{background:linear-gradient(145deg,#a0b09a,#5b7768)}
+.letter-preview{color:#3b5148;background:linear-gradient(180deg,#fffdf4,#eee7d5)}
+.letter-preview .letter-flower{color:#a98b54}
+.letter-preview small{color:#887750}
+.wax{width:48px;height:48px;border-color:#f3dfae;background:radial-gradient(circle at 34% 28%,#fff0bd,#c8a45d 68%,#8a6937);color:#4d4935}
+.envelope-label{color:#f7f0df;margin:14px 0 0;font-size:11px;letter-spacing:.1em}
+.site-shell{animation:pageDrift 9s ease-in-out infinite;transform-origin:center top}
+@keyframes coverFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-7px) rotate(.3deg)}}
+@keyframes ornamentDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pageDrift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:600px){.envelope-card{max-height:calc(100dvh - 24px);padding:58px 18px 20px;border-radius:27px}.envelope-card:before{inset:8px;border-radius:20px}.cover-ornament{font-size:25px;margin-bottom:8px}.envelope-intro{font-size:9px;margin:5px 0 10px}.cover-names{font-size:clamp(48px,11vw,68px)}.cover-amp{font-size:20px}.cover-title{margin:9px 0 5px}.cover-date{font-size:9px;margin-bottom:12px}.cover-rule{margin-bottom:12px}.envelope{width:min(215px,56vw);height:clamp(96px,24vw,116px)}.wax{width:44px;height:44px}.envelope-label{margin-top:11px;font-size:10px;line-height:1.5}}
+@media(max-height:700px){.envelope-card{padding-top:42px;padding-bottom:15px}.cover-ornament{margin-bottom:6px}.envelope-intro{margin:4px 0 8px}.cover-date{margin-bottom:9px}.cover-rule{margin-bottom:9px}.envelope{height:100px}.envelope-label{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.envelope-card,.cover-ornament,.envelope,.site-shell{animation:none!important}}
+
 </style></head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
