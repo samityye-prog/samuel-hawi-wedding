@@ -16,7 +16,13 @@ button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px)
 .lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.9}.script-name{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:400;font-size:clamp(54px,11vw,104px);line-height:.95;color:var(--olive);margin:22px 0}.amp{display:block;font-size:.42em;color:var(--gold);margin:9px}
 .botanical{color:var(--olive2);font-size:25px;letter-spacing:9px;margin:12px 0}.floral-frame{position:relative;overflow:hidden}.floral-frame:before,.floral-frame:after{content:"❧  ✿  ❧";position:absolute;color:rgba(89,100,71,.45);font-size:26px;letter-spacing:10px;left:0;right:0;pointer-events:none}.floral-frame:before{top:12px}.floral-frame:after{bottom:12px}
 .hero{min-height:650px;display:flex;align-items:center;justify-content:center;padding-top:70px;padding-bottom:70px;background:radial-gradient(ellipse at 50% 0%,rgba(222,231,213,.65),transparent 42%),linear-gradient(180deg,#fff9f6,#f8eeeb)}
-.hero-inner{max-width:760px;width:100%;padding:35px 18px}.hero-photo{display:block;width:min(100%,480px);height:430px;object-fit:cover;margin:28px auto 22px;border:8px solid #fff;box-shadow:0 12px 34px rgba(55,58,44,.14)}
+.hero-inner{max-width:760px;width:100%;padding:35px 18px}
+.hero-photo-wrap{position:relative;width:min(100%,480px);height:430px;margin:28px auto 22px;border:8px solid #fff;box-shadow:0 12px 34px rgba(55,58,44,.14);overflow:hidden;background:#d9ded2}
+.hero-photo{display:block;width:100%;height:100%;object-fit:cover;margin:0}
+.hero-photo-wrap:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(20,29,24,.58));pointer-events:none}
+.photo-names{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;color:#fffaf0;font-family:"Great Vibes","Brush Script MT","Segoe Script",cursive;font-size:clamp(58px,10vw,88px);line-height:.86;text-shadow:0 3px 18px rgba(0,0,0,.42);animation:nameFloat 5.5s ease-in-out infinite}
+.photo-names .photo-amp{font-family:"Cormorant Garamond",Georgia,serif;font-size:.42em;line-height:1.2;color:#f0d59d;font-style:italic;margin:8px 0}
+@keyframes nameFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .hero-date{color:var(--olive);font-size:clamp(22px,4vw,32px);letter-spacing:.12em;margin:18px 0 6px}.hero-time{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .divider-flower{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:24px auto}.divider-flower:before,.divider-flower:after{content:"";height:1px;width:75px;background:var(--rose)}
 .countdown{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);margin:28px auto 8px}.countdown div{min-width:52px}.countdown strong{display:block;color:var(--olive);font-size:30px;font-weight:400}.countdown small{display:block;color:var(--muted);font:9px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-top:5px}
@@ -63,7 +69,7 @@ body.invitation-open .hero .eyebrow{animation:softRise .8s .2s both}body.invitat
 @keyframes softRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 body.motion-ready .section-motion{opacity:0;transform:translateY(30px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}body.motion-ready .section-motion.in-view{opacity:1;transform:translateY(0)}
 body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .section-motion:not(.in-view) .timeline-item,body.motion-ready .section-motion:not(.in-view) .gallery-item{opacity:0;transform:translateY(14px)}
-@media(max-width:600px){.site-shell{margin:8px auto 20px;width:calc(100% - 12px)}.section{padding:43px 20px}.hero{min-height:600px}.hero-photo{height:340px}.details,.timeline{grid-template-columns:1fr}.map-frame{height:280px}.gallery-item img{height:150px}.topbar{padding:16px 18px 0}.script-name{font-size:68px}}
+@media(max-width:600px){.site-shell{margin:8px auto 20px;width:calc(100% - 12px)}.section{padding:43px 20px}.hero{min-height:600px}.hero-photo-wrap{height:340px}.photo-names{font-size:clamp(54px,13vw,72px)}.details,.timeline{grid-template-columns:1fr}.map-frame{height:280px}.gallery-item img{height:150px}.topbar{padding:16px 18px 0}.script-name{font-size:68px}}
 
 /* Refined cover: smaller envelope, new sage-and-champagne palette, gentle motion */
 .envelope-screen{background:radial-gradient(ellipse at 50% 8%,#738477 0%,#344b45 48%,#1d302e 100%)}
@@ -93,7 +99,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 @keyframes pageDrift{0%,100%{translate:0 0}50%{translate:0 -5px}}
 @media(max-width:600px){.envelope-card{max-height:calc(100dvh - 24px);padding:58px 18px 20px;border-radius:27px}.envelope-card:before{inset:8px;border-radius:20px}.cover-ornament{font-size:25px;margin-bottom:8px}.envelope-intro{font-size:9px;margin:5px 0 10px}.cover-names{font-size:clamp(48px,11vw,68px)}.cover-amp{font-size:20px}.cover-title{margin:9px 0 5px}.cover-date{font-size:9px;margin-bottom:12px}.cover-rule{margin-bottom:12px}.envelope{width:min(215px,56vw);height:clamp(96px,24vw,116px)}.wax{width:44px;height:44px}.envelope-label{margin-top:11px;font-size:10px;line-height:1.5}}
 @media(max-height:700px){.envelope-card{padding-top:42px;padding-bottom:15px}.cover-ornament{margin-bottom:6px}.envelope-intro{margin:4px 0 8px}.cover-date{margin-bottom:9px}.cover-rule{margin-bottom:9px}.envelope{height:100px}.envelope-label{margin-top:8px}}
-@media(prefers-reduced-motion:reduce){.envelope-card,.cover-ornament,.envelope,.site-shell{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.envelope-card,.cover-ornament,.envelope,.site-shell,.photo-names{animation:none!important}}
 
 </style></head>
 <body>
@@ -119,8 +125,10 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
  <section class="section hero floral-frame" id="home">
   <div class="hero-inner">
    <div class="botanical">❧ ✿ ❧</div>
-   <img class="hero-photo" src="couple.jpg" alt="Samuel and Hawi">
-   <div class="script-name">Samuel <span class="amp">&amp;</span> Hawi</div>
+   <div class="hero-photo-wrap">
+    <img class="hero-photo" src="couple.jpg" alt="Samuel and Hawi">
+    <div class="photo-names" aria-label="Samuel and Hawi"><span>Samuel</span><span class="photo-amp">&amp;</span><span>Hawi</span></div>
+   </div>
    <div class="divider-flower">✿</div>
    <div class="eyebrow" data-en="Request the pleasure of your company" data-am="በልዩ ቀናችን እንዲገኙ በክብር እንጋብዛለን">Request the pleasure of your company</div>
    <p class="hero-date">16 January 2027</p><p class="hero-time" data-en="Saturday · 11:00 AM" data-am="ቅዳሜ · 11:00 ጠዋት">Saturday · 11:00 AM</p>
