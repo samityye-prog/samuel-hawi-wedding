@@ -22,7 +22,8 @@ button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px)
 .countdown{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);margin:28px auto 8px}.countdown div{min-width:52px}.countdown strong{display:block;color:var(--olive);font-size:30px;font-weight:400}.countdown small{display:block;color:var(--muted);font:9px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-top:5px}
 .button{display:inline-block;margin:12px 6px 4px;padding:13px 21px;border:1px solid var(--olive);color:var(--olive);background:transparent;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font:10px Arial,sans-serif;cursor:pointer;transition:.2s}.button:hover{background:var(--olive);color:white}.button:disabled{opacity:.55;cursor:wait}
 .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:700px;margin:28px auto}.detail{padding:22px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(237,240,232,.32)}.detail h3{font:10px Arial,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;margin:0 0 10px}.detail p{margin:0;font-size:18px;line-height:1.6}
-.map-frame{width:100%;height:330px;border:0;display:block;margin:25px auto 12px;filter:saturate(.75)}.map-wrap{max-width:720px;margin:0 auto;border:7px solid white;box-shadow:0 8px 26px rgba(50,55,40,.1)}
+.map-frame{width:100%;height:330px;border:0;display:block;margin:25px auto 12px;filter:saturate(.75)}
+.zoom-card{max-width:620px;margin:26px auto 0;padding:28px 20px;border:1px solid var(--line);background:rgba(237,240,232,.35);box-shadow:0 8px 24px rgba(50,55,40,.06)}.zoom-icon{font-size:30px;color:var(--olive);margin-bottom:8px}.zoom-note{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:8px auto 14px}.zoom-button{opacity:.55;cursor:not-allowed;pointer-events:none}.map-wrap{max-width:720px;margin:0 auto;border:7px solid white;box-shadow:0 8px 26px rgba(50,55,40,.1)}
 .timeline{max-width:640px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.timeline-item{padding:18px;border-bottom:1px solid var(--line);background:rgba(237,240,232,.25)}.timeline-item strong{display:block;color:var(--olive);font-size:18px;font-weight:400;margin-bottom:5px}.timeline-item span{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.1em}
 .story{max-width:650px;margin:0 auto;line-height:1.9;color:var(--muted);font-size:16px}.couple-photo{display:block;width:min(100%,600px);max-height:520px;object-fit:cover;margin:25px auto;border:8px solid white;box-shadow:0 10px 30px rgba(50,55,40,.12)}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}.gallery-item{position:relative;margin:0;background:#fff;border:1px solid var(--line);padding:5px}.gallery-item img{display:block;width:100%;height:190px;object-fit:cover;cursor:zoom-in}.gallery-empty{color:var(--muted);font:14px Arial,sans-serif;padding:20px}.gallery-delete{margin:8px 0 2px;padding:8px 10px;font-size:9px}.gallery-upload{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
@@ -94,16 +95,6 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 @media(max-height:700px){.envelope-card{padding-top:42px;padding-bottom:15px}.cover-ornament{margin-bottom:6px}.envelope-intro{margin:4px 0 8px}.cover-date{margin-bottom:9px}.cover-rule{margin-bottom:9px}.envelope{height:100px}.envelope-label{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.envelope-card,.cover-ornament,.envelope,.site-shell{animation:none!important}}
 
-
-.hero-photo-wrap{position:relative;width:min(100%,480px);margin:28px auto 22px;animation:photoFloat 6s ease-in-out infinite;filter:drop-shadow(0 12px 20px rgba(55,58,44,.14))}
-.hero-photo-wrap .hero-photo{width:100%;height:430px;display:block;object-fit:cover;margin:0;border:8px solid #fff;box-shadow:0 8px 24px rgba(55,58,44,.10)}
-.photo-name-overlay{position:absolute;left:8px;right:8px;bottom:8px;padding:34px 12px 22px;background:linear-gradient(transparent,rgba(24,29,22,.72));color:#fffaf1;font-family:"Great Vibes","Brush Script MT","Segoe Script",cursive;font-size:clamp(38px,8vw,64px);line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.55);animation:nameGlow 4s ease-in-out infinite}
-.photo-name-overlay span{display:inline-block;color:#e7cf9d;font-family:Georgia,serif;font-size:.62em;font-style:italic;margin:0 5px}
-@keyframes photoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes nameGlow{0%,100%{opacity:.94}50%{opacity:1;text-shadow:0 2px 18px rgba(231,207,157,.65)}}
-@media(max-width:600px){.hero-photo-wrap .hero-photo{height:360px}.photo-name-overlay{font-size:clamp(34px,9vw,50px);padding-bottom:18px}}
-@media(prefers-reduced-motion:reduce){.hero-photo-wrap,.photo-name-overlay{animation:none!important}}
-
 </style></head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
@@ -128,10 +119,8 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
  <section class="section hero floral-frame" id="home">
   <div class="hero-inner">
    <div class="botanical">❧ ✿ ❧</div>
-   <div class="hero-photo-wrap">
-    <img class="hero-photo" src="couple.jpg" alt="Samuel and Hawi">
-    <div class="photo-name-overlay" aria-label="Samuel and Hawi">Samuel <span>&amp;</span> Hawi</div>
-   </div>
+   <img class="hero-photo" src="couple.jpg" alt="Samuel and Hawi">
+   <div class="script-name">Samuel <span class="amp">&amp;</span> Hawi</div>
    <div class="divider-flower">✿</div>
    <div class="eyebrow" data-en="Request the pleasure of your company" data-am="በልዩ ቀናችን እንዲገኙ በክብር እንጋብዛለን">Request the pleasure of your company</div>
    <p class="hero-date">16 January 2027</p><p class="hero-time" data-en="Saturday · 11:00 AM" data-am="ቅዳሜ · 11:00 ጠዋት">Saturday · 11:00 AM</p>
@@ -145,10 +134,19 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sefereselam%20Kingdom%20Hall%2C%20Addis%20Ababa&output=embed"></iframe></div>
   <a class="button" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/gAJM1TQ1TjmaSn9b8" data-en="Open directions in Google Maps" data-am="አቅጣጫውን በGoogle Maps ይመልከቱ">Open directions in Google Maps</a>
  </section>
+ <section class="section" id="zoom">
+  <div class="eyebrow" data-en="Celebrate with us online" data-am="ከእኛ ጋር በኦንላይን ያክብሩ">Celebrate with us online</div>
+  <h2 data-en="Join us on Zoom" data-am="በZoom ይቀላቀሉን">Join us on Zoom</h2>
+  <div class="zoom-card">
+   <div class="zoom-icon" aria-hidden="true">✧</div>
+   <p class="zoom-note" data-en="The Zoom meeting link will be added here." data-am="የZoom ስብሰባ ሊንክ እዚህ ይጨመራል።">The Zoom meeting link will be added here.</p>
+   <a class="button zoom-button" id="zoomJoinButton" href="#zoom" aria-disabled="true" tabindex="-1" data-en="Join Zoom Meeting" data-am="የZoom ስብሰባን ይቀላቀሉ">Join Zoom Meeting</a>
+  </div>
+ </section>
  <section class="section floral-frame" id="schedule">
   <div class="eyebrow" data-en="Save the moments" data-am="የቀኑ መርሐ ግብር">Save the moments</div><h2 data-en="Wedding Day" data-am="የሰርጉ ቀን">Wedding Day</h2>
   <p class="lead" data-en="We look forward to celebrating this beautiful day with you." data-am="ይህንን ውብ ቀን ከእርስዎ ጋር ለማክበር በጉጉት እንጠብቃለን።">We look forward to celebrating this beautiful day with you.</p>
-  <div class="timeline"><div class="timeline-item"><strong>11:00 AM</strong><span data-en="Wedding ceremony" data-am="የጋብቻ ሥነ ሥርዓት">Wedding ceremony</span></div><div class="timeline-item"><strong data-en="To be announced" data-am="በኋላ የሚገለጽ">To be announced</strong><span data-en="Celebration details" data-am="የደስታ መርሐ ግብር">Celebration details</span></div></div>
+  <div class="timeline"><div class="timeline-item"><strong>11:00 AM</strong><span data-en="Wedding ceremony" data-am="የጋብቻ ሥነ ሥርዓት">Wedding ceremony</span></div></div>
  </section>
  <section class="section" id="photoGallery">
   <div class="eyebrow" data-en="Memories to share" data-am="የምንጋራቸው ትዝታዎች">Memories to share</div><h2 data-en="Our Photo Gallery" data-am="የፎቶ ማዕከላችን">Our Photo Gallery</h2><p class="lead" data-en="A collection of special moments with our family and friends." data-am="ከቤተሰቦቻችንና ከወዳጆቻችን ጋር ያሳለፍናቸው ልዩ ጊዜያት።">A collection of special moments with our family and friends.</p>
