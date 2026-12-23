@@ -94,6 +94,16 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 @media(max-height:700px){.envelope-card{padding-top:42px;padding-bottom:15px}.cover-ornament{margin-bottom:6px}.envelope-intro{margin:4px 0 8px}.cover-date{margin-bottom:9px}.cover-rule{margin-bottom:9px}.envelope{height:100px}.envelope-label{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.envelope-card,.cover-ornament,.envelope,.site-shell{animation:none!important}}
 
+
+.hero-photo-wrap{position:relative;width:min(100%,480px);margin:28px auto 22px;animation:photoFloat 6s ease-in-out infinite;filter:drop-shadow(0 12px 20px rgba(55,58,44,.14))}
+.hero-photo-wrap .hero-photo{width:100%;height:430px;display:block;object-fit:cover;margin:0;border:8px solid #fff;box-shadow:0 8px 24px rgba(55,58,44,.10)}
+.photo-name-overlay{position:absolute;left:8px;right:8px;bottom:8px;padding:34px 12px 22px;background:linear-gradient(transparent,rgba(24,29,22,.72));color:#fffaf1;font-family:"Great Vibes","Brush Script MT","Segoe Script",cursive;font-size:clamp(38px,8vw,64px);line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.55);animation:nameGlow 4s ease-in-out infinite}
+.photo-name-overlay span{display:inline-block;color:#e7cf9d;font-family:Georgia,serif;font-size:.62em;font-style:italic;margin:0 5px}
+@keyframes photoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes nameGlow{0%,100%{opacity:.94}50%{opacity:1;text-shadow:0 2px 18px rgba(231,207,157,.65)}}
+@media(max-width:600px){.hero-photo-wrap .hero-photo{height:360px}.photo-name-overlay{font-size:clamp(34px,9vw,50px);padding-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.hero-photo-wrap,.photo-name-overlay{animation:none!important}}
+
 </style></head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
@@ -118,10 +128,10 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
  <section class="section hero floral-frame" id="home">
   <div class="hero-inner">
    <div class="botanical">❧ ✿ ❧</div>
-   <div class="eyebrow" data-en="Together with our families" data-am="ከቤተሰቦቻችን ጋር">Together with our families</div>
-   <p class="lead" data-en="Joyfully invite you to celebrate the beginning of their new life together" data-am="የአዲሱን የጋራ ሕይወታቸውን መጀመሪያ ከእነሱ ጋር እንዲያከብሩ በደስታ ይጋብዛሉ">Joyfully invite you to celebrate the beginning of their new life together</p>
-   <img class="hero-photo" src="couple.jpg" alt="Samuel and Hawi">
-   <div class="script-name">Samuel <span class="amp">&amp;</span> Hawi</div>
+   <div class="hero-photo-wrap">
+    <img class="hero-photo" src="couple.jpg" alt="Samuel and Hawi">
+    <div class="photo-name-overlay" aria-label="Samuel and Hawi">Samuel <span>&amp;</span> Hawi</div>
+   </div>
    <div class="divider-flower">✿</div>
    <div class="eyebrow" data-en="Request the pleasure of your company" data-am="በልዩ ቀናችን እንዲገኙ በክብር እንጋብዛለን">Request the pleasure of your company</div>
    <p class="hero-date">16 January 2027</p><p class="hero-time" data-en="Saturday · 11:00 AM" data-am="ቅዳሜ · 11:00 ጠዋት">Saturday · 11:00 AM</p>
@@ -139,14 +149,6 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <div class="eyebrow" data-en="Save the moments" data-am="የቀኑ መርሐ ግብር">Save the moments</div><h2 data-en="Wedding Day" data-am="የሰርጉ ቀን">Wedding Day</h2>
   <p class="lead" data-en="We look forward to celebrating this beautiful day with you." data-am="ይህንን ውብ ቀን ከእርስዎ ጋር ለማክበር በጉጉት እንጠብቃለን።">We look forward to celebrating this beautiful day with you.</p>
   <div class="timeline"><div class="timeline-item"><strong>11:00 AM</strong><span data-en="Wedding ceremony" data-am="የጋብቻ ሥነ ሥርዓት">Wedding ceremony</span></div><div class="timeline-item"><strong data-en="To be announced" data-am="በኋላ የሚገለጽ">To be announced</strong><span data-en="Celebration details" data-am="የደስታ መርሐ ግብር">Celebration details</span></div></div>
- </section>
- <section class="section" id="story">
-  <div class="eyebrow" data-en="A journey together" data-am="የጋራ ጉዞ">A journey together</div><h2 data-en="Our Love Story" data-am="የፍቅር ታሪካችን">Our Love Story</h2>
-  <p class="story" data-en="Two lives, one beautiful journey. We are grateful for the love and support of our family and friends as we begin this new chapter together." data-am="ሁለት ሕይወቶች፣ አንድ ውብ ጉዞ። ይህንን አዲስ ምዕራፍ ስንጀምር ለቤተሰቦቻችንና ለወዳጆቻችን ፍቅርና ድጋፍ አመስጋኞች ነን።">Two lives, one beautiful journey. We are grateful for the love and support of our family and friends as we begin this new chapter together.</p>
- </section>
- <section class="section" id="music">
-  <div class="eyebrow" data-en="A melody for our day" data-am="ለልዩ ቀናችን ዜማ">A melody for our day</div><h2 data-en="Our Wedding Music" data-am="የሰርጋችን ሙዚቃ">Our Wedding Music</h2>
-  <div class="music-note" data-en="The music player will be added when the audio file is ready and approved for use on the invitation." data-am="የድምፅ ፋይሉ ሲዘጋጅና በግብዣው ላይ ለመጠቀም ፈቃድ ሲኖር የሙዚቃ ማጫወቻው ይጨመራል።">The music player will be added when the audio file is ready and approved for use on the invitation.</div>
  </section>
  <section class="section" id="photoGallery">
   <div class="eyebrow" data-en="Memories to share" data-am="የምንጋራቸው ትዝታዎች">Memories to share</div><h2 data-en="Our Photo Gallery" data-am="የፎቶ ማዕከላችን">Our Photo Gallery</h2><p class="lead" data-en="A collection of special moments with our family and friends." data-am="ከቤተሰቦቻችንና ከወዳጆቻችን ጋር ያሳለፍናቸው ልዩ ጊዜያት።">A collection of special moments with our family and friends.</p>
