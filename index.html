@@ -11,7 +11,7 @@
 button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px));margin:22px auto 40px;background:var(--paper);box-shadow:var(--shadow);border:1px solid rgba(185,155,112,.35);position:relative;overflow:hidden}
 .site-shell:before{content:"";position:absolute;inset:10px;border:1px solid rgba(185,155,112,.38);pointer-events:none;z-index:1}
 .site-content{position:relative;z-index:2}.topbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:20px 28px 0;position:relative;z-index:4}
-.lang-switch{border:1px solid var(--olive2);background:transparent;color:var(--olive);padding:9px 13px;letter-spacing:.08em;font:11px Arial,sans-serif;cursor:pointer}
+.lang-switch{border:1px solid var(--olive2);background:rgba(255,250,247,.94);color:var(--olive);padding:9px 12px;letter-spacing:.04em;font:11px Arial,sans-serif;cursor:pointer;border-radius:2px;max-width:190px}.cover-language{position:absolute;top:24px;right:24px;z-index:4;background:rgba(35,55,47,.48);color:#f6e8c8;border-color:rgba(232,207,157,.7)}.topbar .lang-switch{position:relative;z-index:5}
 .section{padding:56px clamp(20px,6vw,70px);text-align:center;position:relative}.section h2{font-weight:400;font-size:clamp(28px,5vw,42px);color:var(--olive);margin:8px 0 14px}.eyebrow{font:10px/1.8 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
 .lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.9}.script-name{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:400;font-size:clamp(54px,11vw,104px);line-height:.95;color:var(--olive);margin:22px 0}.amp{display:block;font-size:.42em;color:var(--gold);margin:9px}
 .botanical{color:var(--olive2);font-size:25px;letter-spacing:9px;margin:12px 0}.floral-frame{position:relative;overflow:hidden}.floral-frame:before,.floral-frame:after{content:"❧  ✿  ❧";position:absolute;color:rgba(89,100,71,.45);font-size:26px;letter-spacing:10px;left:0;right:0;pointer-events:none}.floral-frame:before{top:12px}.floral-frame:after{bottom:12px}
@@ -105,11 +105,11 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 <body>
 <div class="envelope-screen" id="envelopeScreen">
  <div class="envelope-card">
-  <button class="lang-switch" id="languageToggle" type="button" style="position:absolute;top:24px;right:24px;z-index:4;color:#f6e8c8;border-color:rgba(232,207,157,.7)">አማርኛ</button>
+  <select class="lang-switch cover-language" id="coverLanguage" aria-label="Choose language"><option value="en">English</option><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option></select>
   <div class="cover-ornament" aria-hidden="true">⌁ ✧ ⌁</div>
-  <div class="envelope-intro">YOU ARE WARMLY INVITED TO</div>
+  <div class="envelope-intro" data-en="YOU ARE WARMLY INVITED TO" data-am="በክብር ተጋብዘዋል" data-om="Kabajaan affeeramtaniittu">YOU ARE WARMLY INVITED TO</div>
   <h1 class="cover-names">Samuel <span class="cover-amp">&amp;</span> Hawi</h1>
-  <div class="cover-title">Wedding</div>
+  <div class="cover-title" data-en="Wedding" data-am="ሰርግ" data-om="Cidha">Wedding</div>
   <p class="cover-date">JANUARY 16, 2027 · 11:00 AM</p>
   <div class="cover-rule"></div>
   <div class="envelope" id="envelope" aria-label="Wedding invitation envelope" role="button" tabindex="0">
@@ -117,11 +117,11 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
    <div class="envelope-flap"></div>
    <button class="wax" id="waxSeal" type="button" aria-label="Open the wedding invitation">S &amp; H</button>
   </div>
-  <div class="envelope-label" id="envelopeHint">Tap the envelope to open our invitation</div>
+  <div class="envelope-label" id="envelopeHint" data-en="Tap the envelope to open our invitation" data-am="ግብዣውን ለመክፈት ፖስታውን ይንኩ" data-om="Affeerraa keenya banuuf envelopicha tuqaa">Tap the envelope to open our invitation</div>
  </div>
 </div>
 <main class="site-shell"><div class="site-content">
- <div class="topbar"></div>
+ <div class="topbar"><select class="lang-switch" id="pageLanguage" aria-label="Choose language"><option value="en">English</option><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option></select></div>
  <section class="section hero floral-frame" id="home">
   <div class="hero-inner">
    <div class="botanical">❧ ✿ ❧</div>
@@ -216,7 +216,7 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
   invitationStarted=true;
   seal.disabled=true;
   env.classList.add('opened');
-  if(hint)hint.textContent='YOUR INVITATION IS OPENING…';
+  if(hint)hint.textContent=({en:'YOUR INVITATION IS OPENING…',am:'ግብዣው እየተከፈተ ነው…',om:'Affeerraan keessan banamaa jira…'})[language]||'YOUR INVITATION IS OPENING…';
   window.setTimeout(()=>{
    document.body.classList.add('invitation-open');
    screen.classList.add('dismissed');
@@ -240,13 +240,50 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
   },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
   motionSections.forEach(section=>revealObserver.observe(section));
  }else{motionSections.forEach(section=>section.classList.add('in-view'));}
- const toggle=document.getElementById('languageToggle');let language='en';
- const placeholders={
-  guestName:{en:'Your name',am:'ስምዎ'},guestMessage:{en:'Write your wedding wish...',am:'የሰርግ ምኞትዎን እዚህ ይጻፉ...'},
-  ownerEmail:{en:'Your email address',am:'የኢሜይል አድራሻዎ'},ownerPassword:{en:'Supabase password',am:'የSupabase ይለፍ ቃል'}
+ const selectors=[document.getElementById('coverLanguage'),document.getElementById('pageLanguage')].filter(Boolean);
+ let language='en';
+ const om={
+ 'YOU ARE WARMLY INVITED TO':'Kabajaan affeeramtaniittu','Wedding':'Cidha','Tap the envelope to open our invitation':'Affeerraa keenya banuuf envelopicha tuqaa',
+ 'Request the pleasure of your company':'Kabajaan isin affeerra',
+ 'Saturday · 11:00 AM':'Sanbata · 11:00 ganama',
+ 'Days':'Guyyoota','Hours':'Sa’aatii','Minutes':'Daqiiqaa','Seconds':'Sekondii',
+ 'The celebration':'Ayyaana cidhaa','The Venue':'Bakka cidhaa','Ceremony':'Sirna gaa’elaa','Location':'Teessoo',
+ 'Sefereselam Kingdom Hall':'Galma Mootummaa Sefereselam',
+ 'Open directions in Google Maps':'Kallattii Google Maps irratti ilaalaa',
+ 'Celebrate with us online':'Nu wajjin toora interneetii irratti kabajaa',
+ 'Join us on Zoom':'Zoom irratti nu waliin ta’aa',
+ 'The Zoom meeting link will be added here.':'Linkiin walga’ii Zoom asitti ni dabalama.',
+ 'Join Zoom Meeting':'Walga’ii Zoom irratti makamaa',
+ 'Save the moments':'Yeroo kana yaadadhaa','Wedding Day':'Guyyaa cidhaa',
+ 'We look forward to celebrating this beautiful day with you.':'Guyyaa bareedaa kana isin waliin kabajuuf hawwii guddaa qabna.',
+ 'Wedding ceremony':'Sirna gaa’elaa',
+ 'Memories to share':'Yaadannoowwan waliin qooddannu','Our Photo Gallery':'Kuusaa suuraa keenya',
+ 'A collection of special moments with our family and friends.':'Yeroo addaa maatii fi hiriyoota keenya waliin dabarsine.',
+ 'A note from the heart':'Ergaa garaa keessaa','Send us your wishes':'Ergaa gaarii nuuf ergaa',
+ 'We would love to hear your kind wishes. Messages are private and can only be viewed by Samuel and Hawi unless they choose to share them.':'Ergaa gaarii keessan dhaga’uun nu gammachiisa. Ergaawwan kun dhuunfaa dha; Samuel fi Hawi qofa arguu danda’u.',
+ 'Send your wishes':'Ergaa keessan ergaa',
+ 'No email address or account is needed to send a wish.':'Ergaa erguuf email yookaan account hin barbaachisu.',
+ 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Sanduuqa ergaa hiriyyaa gaa’elaa',
+ 'This area is for Samuel and Hawi only.':'Kutaan kun Samuel fi Hawi qofaaf.',
+ 'We look forward to sharing this special day with you.':'Guyyaa addaa kana isin waliin qooddachuuf hawwii guddaa qabna.'
  };
- function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll('[data-en][data-am]').forEach(el=>{el.textContent=el.dataset[next]});Object.entries(placeholders).forEach(([id,vals])=>{const el=document.getElementById(id);if(el)el.placeholder=vals[next]});toggle.textContent=next==='en'?'አማርኛ':'English'}
- toggle.addEventListener('click',()=>setLanguage(language==='en'?'am':'en'));
+ const placeholders={
+  guestName:{en:'Your name',am:'ስምዎ',om:'Maqaa keessan'},
+  guestMessage:{en:'Write your wedding wish...',am:'የሰርግ ምኞትዎን እዚህ ይጻፉ...',om:'Ergaa hawwii cidhaa keessan barreessaa...'},
+  ownerEmail:{en:'Your email address',am:'የኢሜይል አድራሻዎ',om:'Teessoo email keessan'},
+  ownerPassword:{en:'Supabase password',am:'የSupabase ይለፍ ቃል',om:'Password Supabase'}
+ };
+ function setLanguage(next){
+  language=next;document.documentElement.lang=next;
+  document.querySelectorAll('[data-en][data-am]').forEach(el=>{
+   const en=el.dataset.en;const am=el.dataset.am;
+   const value=next==='en'?en:(next==='am'?am:(el.dataset.om||om[en]||en));
+   el.textContent=value;
+  });
+  Object.entries(placeholders).forEach(([id,vals])=>{const el=document.getElementById(id);if(el)el.placeholder=vals[next]||vals.en});
+  selectors.forEach(sel=>{sel.value=next});
+ }
+ selectors.forEach(sel=>sel.addEventListener('change',()=>setLanguage(sel.value)));
  setLanguage('en');
 })();
 </script>
