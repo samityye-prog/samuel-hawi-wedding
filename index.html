@@ -104,7 +104,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 
 /* Readability refinements: cover instruction and the two time formats */
 .envelope-card{overflow:visible;padding-bottom:clamp(30px,5vh,46px)}
-.envelope-label{display:block;width:min(100%,420px);margin:14px auto 0;padding:12px 16px;border:1px solid rgba(232,207,157,.8);border-radius:8px;background:rgba(12,31,28,.72);color:#fffdf4;font:600 13px/1.55 Arial,sans-serif;letter-spacing:.045em;text-shadow:0 1px 3px rgba(0,0,0,.7);box-shadow:0 5px 18px rgba(0,0,0,.2)}
+.envelope-label{display:block;width:min(100%,360px);margin:12px auto 0;padding:9px 12px;border:1px solid rgba(232,207,157,.8);border-radius:8px;background:rgba(12,31,28,.72);color:#fffdf4;font:600 12px/1.45 Arial,sans-serif;letter-spacing:.045em;text-shadow:0 1px 3px rgba(0,0,0,.7);box-shadow:0 5px 18px rgba(0,0,0,.2)}
 .cover-date-block{position:relative;z-index:1;margin:0 0 13px;text-align:center}
 .cover-date{margin:0 0 5px;font-size:11px;letter-spacing:.18em;color:#fffdf4}
 .cover-time-main{margin:0;color:#fffdf4;font:700 13px/1.5 Arial,sans-serif;letter-spacing:.06em}
@@ -117,12 +117,12 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 
 /* Full-screen photographic invitation revealed after the envelope opens */
 .full-photo-hero{position:relative;isolation:isolate;min-height:100svh;width:100%;padding:0!important;margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#263b35}
-.full-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2}
+.full-hero-photo{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;object-position:center 42%;z-index:-2;border-radius:3px}
 .full-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,25,21,.22),rgba(10,22,19,.48) 55%,rgba(10,22,19,.58));z-index:-1}
 .full-hero-content{width:100%;padding:60px 18px 54px;color:#fffaf0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh}
-.gold-rings{font-size:0;width:82px;height:45px;position:relative;margin:0 auto 30px}
-.gold-rings:before,.gold-rings:after{content:"";position:absolute;width:42px;height:42px;border:4px solid #e8ca83;border-radius:50%;top:0;box-shadow:0 2px 12px rgba(0,0,0,.28),inset 0 1px 4px rgba(255,255,255,.45)}
-.gold-rings:before{left:8px}.gold-rings:after{left:32px}
+.gold-rings{font-size:0;width:70px;height:39px;position:relative;margin:0 auto 24px;transform:scale(.9)}
+.gold-rings:before,.gold-rings:after{content:"";position:absolute;width:37px;height:37px;border:3.5px solid #e8ca83;border-radius:50%;top:0;box-shadow:0 2px 12px rgba(0,0,0,.28),inset 0 1px 4px rgba(255,255,255,.45)}
+.gold-rings:before{left:7px}.gold-rings:after{left:27px}
 .full-hero-names{font-family:"Great Vibes","Brush Script MT","Segoe Script",cursive;font-size:clamp(78px,16vw,142px);font-weight:400;line-height:.83;margin:0;color:#fffdf5;text-shadow:0 3px 22px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center}
 .full-hero-amp{font-family:"Cormorant Garamond",Georgia,serif;font-size:.38em;line-height:1.35;color:#e8ca83;font-style:italic;margin:10px 0}
 .full-hero-date{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(23px,5vw,34px);letter-spacing:.16em;color:#fffaf0;text-shadow:0 2px 12px rgba(0,0,0,.6);margin:48px 0 0}
@@ -141,7 +141,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 #coupleInbox .admin-panel{background:rgba(255,255,255,.96);color:var(--ink)}
 #coupleInbox .admin-panel h3{color:var(--olive)!important}
 #photoGallery .section h2,#wishes .section h2{color:var(--olive)}
-@media(max-width:600px){.full-photo-hero,.full-hero-content{min-height:calc(100svh - 4px)}.full-hero-photo{object-position:center center}.full-hero-names{font-size:clamp(72px,18vw,112px)}.full-hero-date{font-size:22px;letter-spacing:.1em;margin-top:38px}#venue .details{grid-template-columns:1fr}.zoom-subsection{padding:26px 0 0!important}}
+@media(max-width:600px){.full-photo-hero,.full-hero-content{min-height:calc(100svh - 4px)}.full-hero-photo{inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-position:center center}.full-hero-names{font-size:clamp(72px,18vw,112px)}.full-hero-date{font-size:22px;letter-spacing:.1em;margin-top:38px}#venue .details{grid-template-columns:1fr}.zoom-subsection{padding:26px 0 0!important}}
 
 </style></head>
 <body>
@@ -171,6 +171,12 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
    <div class="gold-rings" aria-hidden="true">♧</div>
    <h1 class="full-hero-names"><span>Samuel</span><span class="full-hero-amp">&amp;</span><span>Hawi</span></h1>
    <p class="full-hero-date">January 16, 2027</p>
+   <div class="countdown" id="weddingCountdown" aria-label="Countdown to the wedding">
+    <div><strong id="countDays">--</strong><small data-en="Days" data-am="ቀናት" data-om="Guyyoota">Days</small></div>
+    <div><strong id="countHours">--</strong><small data-en="Hours" data-am="ሰዓታት" data-om="Sa’aatii">Hours</small></div>
+    <div><strong id="countMinutes">--</strong><small data-en="Minutes" data-am="ደቂቃዎች" data-om="Daqiiqaa">Minutes</small></div>
+    <div><strong id="countSeconds">--</strong><small data-en="Seconds" data-am="ሰከንዶች" data-om="Sekondii">Seconds</small></div>
+   </div>
   </div>
  </section>
  <section class="section" id="venue">
@@ -193,7 +199,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 
 
  <section class="section" id="photoGallery">
-  <div class="eyebrow" data-en="Memories to share" data-am="የምንጋራቸው ትዝታዎች">Memories to share</div><h2 data-en="Our Photo Gallery" data-am="የፎቶ ማዕከላችን">Our Photo Gallery</h2><p class="lead" data-en="A collection of special moments with our family and friends." data-am="ከቤተሰቦቻችንና ከወዳጆቻችን ጋር ያሳለፍናቸው ልዩ ጊዜያት።">A collection of special moments with our family and friends.</p>
+  <div class="eyebrow" data-en="Memories to share" data-am="የምንጋራቸው ትዝታዎች">Memories to share</div><h2 data-en="Our Photo Gallery" data-am="የፎቶ ማዕከላችን">Our Photo Gallery</h2>
   <div id="galleryGrid" class="gallery-grid" aria-live="polite"><p class="gallery-empty">Loading photos…</p></div><p class="small-note" id="galleryStatus" aria-live="polite"></p>
  </section>
  <section class="section" id="wishes">
@@ -271,6 +277,17 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
   },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
   motionSections.forEach(section=>revealObserver.observe(section));
  }else{motionSections.forEach(section=>section.classList.add('in-view'));}
+ const countdownTarget=new Date('2027-01-16T15:00:00+03:00').getTime();
+ function updateWeddingCountdown(){
+  const remaining=Math.max(0,countdownTarget-Date.now());
+  const days=Math.floor(remaining/86400000);
+  const hours=Math.floor((remaining%86400000)/3600000);
+  const minutes=Math.floor((remaining%3600000)/60000);
+  const seconds=Math.floor((remaining%60000)/1000);
+  const values={countDays:days,countHours:String(hours).padStart(2,'0'),countMinutes:String(minutes).padStart(2,'0'),countSeconds:String(seconds).padStart(2,'0')};
+  Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
+ }
+ updateWeddingCountdown();window.setInterval(updateWeddingCountdown,1000);
  const selectors=[document.getElementById('coverLanguage'),document.getElementById('pageLanguage')].filter(Boolean);
  let language='en';
  const om={
@@ -288,7 +305,6 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
  'We look forward to celebrating this beautiful day with you.':'Guyyaa bareedaa kana isin waliin kabajuuf hawwii guddaa qabna.',
  'Wedding ceremony':'Sirna gaa’elaa',
  'Memories to share':'Yaadannoowwan waliin qooddannu','Our Photo Gallery':'Kuusaa suuraa keenya',
- 'A collection of special moments with our family and friends.':'Yeroo addaa maatii fi hiriyoota keenya waliin dabarsine.',
  'A note from the heart':'Ergaa garaa keessaa','Send us your wishes':'Ergaa gaarii nuuf ergaa',
  'We would love to hear your kind wishes. Messages are private and can only be viewed by Samuel and Hawi unless they choose to share them.':'Ergaa gaarii keessan dhaga’uun nu gammachiisa. Ergaawwan kun dhuunfaa dha; Samuel fi Hawi qofa arguu danda’u.',
  'Send your wishes':'Ergaa keessan ergaa',
