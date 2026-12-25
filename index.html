@@ -162,6 +162,8 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 .countdown-next .countdown{margin:0 auto;gap:clamp(12px,4vw,34px)}
 .countdown-next .countdown strong{font-size:30px}
 @media(max-width:600px){#home .full-hero-photo{object-position:center 56%}#home .full-hero-content{padding:100px 12px 24px}#home .full-hero-names{font-size:clamp(46px,12vw,72px)}#home .full-hero-date{font-size:22px;margin-top:0}#home .cover-place{font-size:21px}#home .page-language-cover{top:18px;left:18px;padding:10px 12px;min-width:120px}.countdown-next{padding:28px 12px}}
+/* Fix: the envelope is intentionally hidden on the photo-first cover, so the invitation itself must remain visible. */
+.site-shell{opacity:1!important;transform:none!important;animation:none!important}
 </style></head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
@@ -171,7 +173,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <div class="envelope-intro" data-en="YOU ARE WARMLY INVITED TO" data-am="በክብር ተጋብዘዋል" data-om="Kabajaan affeeramtaniittu">YOU ARE WARMLY INVITED TO</div>
   <h1 class="cover-names">Samuel <span class="cover-amp">&amp;</span> Hawi</h1>
   <div class="cover-title" data-en="Wedding" data-am="ሰርግ" data-om="Cidha">Wedding</div>
-  <div class="cover-date-block"><p class="cover-date">JANUARY 16, 2027</p><p class="cover-time-main" data-en="3:00 PM · Global" data-am="3:00 ከሰዓት · ዓለም አቀፍ" data-om="3:00 PM · Addunyaa">3:00 PM · Global</p><p class="cover-time-ethiopian" data-en="9:00 · Ethiopian time" data-am="9:00 · የኢትዮጵያ ሰዓት" data-om="9:00 · Yeroo Itoophiyaa">9:00 · Ethiopian time</p></div>
+  <div class="cover-date-block"><p class="cover-date">JANUARY 16, 2027</p><p class="cover-time-main" data-en="3:00 PM (EAT)" data-am="3:00 ከሰዓት · ዓለም አቀፍ" data-om="3:00 PM · Addunyaa">3:00 PM (EAT)</p><p class="cover-time-ethiopian" data-en="9:00 · Ethiopian time" data-am="9:00 · የኢትዮጵያ ሰዓት" data-om="9:00 · Yeroo Itoophiyaa">9:00 · Ethiopian time</p></div>
   <div class="cover-rule"></div>
   <div class="envelope" id="envelope" aria-label="Wedding invitation envelope" role="button" tabindex="0">
    <div class="letter-preview" aria-hidden="true"><span class="letter-flower">✧</span><strong>Samuel &amp; Hawi</strong><small>Wedding Invitation</small></div>
@@ -197,7 +199,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
  <section class="countdown-next" aria-label="Countdown to the wedding"><div class="eyebrow" data-en="Counting down to our day" data-am="እስከ ልዩ ቀናችን ቀናት" data-om="Guyyaa keenyaaf lakkaa'aa">Counting down to our day</div><div class="countdown" id="weddingCountdown"><div><strong id="countDays">--</strong><small data-en="Days" data-am="ቀናት" data-om="Guyyoota">Days</small></div><div><strong id="countHours">--</strong><small data-en="Hours" data-am="ሰዓታት" data-om="Sa’aatii">Hours</small></div><div><strong id="countMinutes">--</strong><small data-en="Minutes" data-am="ደቂቃዎች" data-om="Daqiiqaa">Minutes</small></div><div><strong id="countSeconds">--</strong><small data-en="Seconds" data-am="ሰከንዶች" data-om="Sekondii">Seconds</small></div></div></section>
  <section class="section" id="venue">
   <div class="eyebrow" data-en="The celebration" data-am="የሰርጉ ቦታ" data-om="Ayyaana cidhaa">The celebration</div><h2 data-en="Wedding Details" data-am="የሰርጉ ዝርዝሮች" data-om="Odeeffannoo cidhaa">Wedding Details</h2>
-  <div class="details"><div class="detail"><h3 data-en="Venue" data-am="ቦታ" data-om="Bakka">Venue</h3><p data-en="Sefereselam Kingdom Hall" data-am="ሰፈረሰላም የመንግሥት አዳራሽ" data-om="Galma Mootummaa Sefereselam">Sefereselam Kingdom Hall</p></div><div class="detail"><h3 data-en="Time" data-am="ሰዓት" data-om="Yeroo">Time</h3><p class="ceremony-time"><span data-en="3:00 PM · Global" data-am="3:00 ከሰዓት · ዓለም አቀፍ" data-om="3:00 PM · Addunyaa">3:00 PM · Global</span><br><span data-en="9:00 · Ethiopian time" data-am="9:00 · የኢትዮጵያ ሰዓት" data-om="9:00 · Yeroo Itoophiyaa">9:00 · Ethiopian time</span></p></div></div>
+  <div class="details"><div class="detail"><h3 data-en="Venue" data-am="ቦታ" data-om="Bakka">Venue</h3><p data-en="Sefereselam Kingdom Hall" data-am="ሰፈረሰላም የመንግሥት አዳራሽ" data-om="Galma Mootummaa Sefereselam">Sefereselam Kingdom Hall</p></div><div class="detail"><h3 data-en="Time" data-am="ሰዓት" data-om="Yeroo">Time</h3><p class="ceremony-time"><span data-en="3:00 PM (EAT)" data-am="3:00 ከሰዓት · ዓለም አቀፍ" data-om="3:00 PM · Addunyaa">3:00 PM (EAT)</span><br><span data-en="9:00 · Ethiopian time" data-am="9:00 · የኢትዮጵያ ሰዓት" data-om="9:00 · Yeroo Itoophiyaa">9:00 · Ethiopian time</span></p></div></div>
   <h3 class="map-heading" data-en="Location" data-am="አድራሻ" data-om="Teessoo">Location</h3>
   <p class="lead">Addis Ababa, Ethiopia</p>
   <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sefereselam%20Kingdom%20Hall%2C%20Addis%20Ababa&output=embed"></iframe></div>
