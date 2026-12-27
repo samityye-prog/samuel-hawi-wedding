@@ -177,6 +177,10 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 @media(max-width:600px){#home .full-hero-photo{object-position:center 56%}#home .full-hero-content{padding:100px 12px 24px}#home .full-hero-names{font-size:clamp(46px,12vw,72px)}#home .full-hero-date{font-size:22px;margin-top:0}#home .cover-place{font-size:21px}#home .page-language-cover{top:18px;left:18px;padding:10px 12px;min-width:120px}.countdown-next{padding:28px 12px}}
 /* Keep the invitation content ready underneath the opening envelope. */
 .site-shell{opacity:1!important;transform:none!important;animation:none!important}
+
+/* Make the envelope instruction box only as wide as its text. */
+.envelope-label{width:fit-content;max-width:100%;padding:9px 22px;margin-left:auto;margin-right:auto;}
+@media(max-width:600px){.envelope-label{width:fit-content;max-width:100%;padding:10px 16px;font-size:12px;}}
 </style></head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
@@ -189,7 +193,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <div class="cover-date-block"><p class="cover-date">JANUARY 16, 2027</p><p class="cover-time-main" data-en="3:00 PM (EAT)" data-am="3:00 ከሰዓት · ዓለም አቀፍ" data-om="3:00 PM · Addunyaa">3:00 PM (EAT)</p><p class="cover-time-ethiopian" data-en="9:00 · Ethiopian time" data-am="9:00 · የኢትዮጵያ ሰዓት" data-om="9:00 · Yeroo Itoophiyaa">9:00 · Ethiopian time</p></div>
   <div class="cover-rule"></div>
   <div class="envelope" id="envelope" aria-label="Wedding invitation envelope" role="button" tabindex="0">
-   <div class="letter-preview" aria-hidden="true"><span class="letter-flower">✧</span><strong>Samuel &amp; Hawi</strong><small>Wedding Invitation</small></div>
+   <div class="letter-preview" aria-hidden="true"><span class="letter-flower">✧</span><strong>Samuel &amp; Hawi</strong></div>
    <div class="envelope-flap"></div>
    <button class="wax" id="waxSeal" type="button" aria-label="Open the wedding invitation">S &amp; H</button>
   </div>
@@ -213,10 +217,6 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
  <section class="section" id="venue">
   <div class="eyebrow" data-en="The celebration" data-am="የሰርጉ ቦታ" data-om="Ayyaana cidhaa">The celebration</div><h2 data-en="Wedding Details" data-am="የሰርጉ ዝርዝሮች" data-om="Odeeffannoo cidhaa">Wedding Details</h2>
   <div class="details"><div class="detail"><h3 data-en="Venue" data-am="ቦታ" data-om="Bakka">Venue</h3><p data-en="Sefereselam Kingdom Hall" data-am="ሰፈረሰላም የመንግሥት አዳራሽ" data-om="Galma Mootummaa Sefereselam">Sefereselam Kingdom Hall</p></div><div class="detail"><h3 data-en="Time" data-am="ሰዓት" data-om="Yeroo">Time</h3><p class="ceremony-time"><span data-en="3:00 PM (EAT)" data-am="3:00 ከሰዓት · ዓለም አቀፍ" data-om="3:00 PM · Addunyaa">3:00 PM (EAT)</span><br><span data-en="9:00 · Ethiopian time" data-am="9:00 · የኢትዮጵያ ሰዓት" data-om="9:00 · Yeroo Itoophiyaa">9:00 · Ethiopian time</span></p></div></div>
-  <h3 class="map-heading" data-en="Location" data-am="አድራሻ" data-om="Teessoo">Location</h3>
-  <p class="lead">Addis Ababa, Ethiopia</p>
-  <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sefereselam%20Kingdom%20Hall%2C%20Addis%20Ababa&output=embed"></iframe></div>
-  <a class="button" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/gAJM1TQ1TjmaSn9b8" data-en="Open directions in Google Maps" data-am="አቅጣጫውን በGoogle Maps ይመልከቱ">Open directions in Google Maps</a>
  <section class="section zoom-subsection" id="zoom">
   <div class="eyebrow" data-en="Celebrate with us online" data-am="ከእኛ ጋር በኦንላይን ያክብሩ">Celebrate with us online</div>
   <h2 data-en="Join us on Zoom" data-am="በZoom ይቀላቀሉን">Join us on Zoom</h2>
@@ -232,6 +232,13 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
  <section class="section" id="photoGallery">
   <div class="eyebrow" data-en="Memories to share" data-am="የምንጋራቸው ትዝታዎች">Memories to share</div><h2 data-en="Our Photo Gallery" data-am="የፎቶ ማዕከላችን">Our Photo Gallery</h2>
   <div id="galleryGrid" class="gallery-grid" aria-live="polite"><p class="gallery-empty">Loading photos…</p></div><p class="small-note" id="galleryStatus" aria-live="polite"></p>
+ </section>
+ <section class="section" id="location">
+  <div class="eyebrow" data-en="Find the venue" data-am="የሰርጉን ቦታ ያግኙ" data-om="Bakka argadhaa">Find the venue</div>
+  <h2 data-en="Location" data-am="አድራሻ" data-om="Teessoo">Location</h2>
+  <p class="lead">Addis Ababa, Ethiopia</p>
+  <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sefereselam%20Kingdom%20Hall%2C%20Addis%20Ababa&output=embed"></iframe></div>
+  <a class="button" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/gAJM1TQ1TjmaSn9b8" data-en="Open directions in Google Maps" data-am="አቅጣጫውን በGoogle Maps ይመልከቱ">Open directions in Google Maps</a>
  </section>
  <section class="section" id="wishes">
   <div class="eyebrow" data-en="A note from the heart" data-am="ከልብ የሚመነጭ መልዕክት">A note from the heart</div><h2 data-en="Send us your wishes" data-am="የመልካም ምኞትዎን ይላኩልን">Send us your wishes</h2>
