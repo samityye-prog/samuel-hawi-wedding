@@ -42,7 +42,7 @@ button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px)
 .button{display:inline-block;margin:12px 6px 4px;padding:13px 21px;border:1px solid var(--olive);color:var(--olive);background:transparent;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font:10px Arial,sans-serif;cursor:pointer;transition:.2s}.button:hover{background:var(--olive);color:white}.button:disabled{opacity:.55;cursor:wait}
 .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:700px;margin:28px auto}.detail{padding:22px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(237,240,232,.32)}.detail h3{font:10px Arial,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;margin:0 0 10px}.detail p{margin:0;font-size:18px;line-height:1.6}
 .map-frame{width:100%;height:330px;border:0;display:block;margin:25px auto 12px;filter:saturate(.75);pointer-events:auto}.map-open-link{position:absolute;z-index:2;top:43px;left:18px;display:inline-block;padding:10px 14px;border-radius:3px;background:#fff;color:#3976ad;text-decoration:none;font:600 14px Arial,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.24)}
-.zoom-card{max-width:620px;margin:26px auto 0;padding:28px 20px;border:1px solid var(--line);background:rgba(237,240,232,.35);box-shadow:0 8px 24px rgba(50,55,40,.06)}.zoom-icon{font-size:30px;color:var(--olive);margin-bottom:8px}.zoom-note{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:8px auto 14px}.zoom-button{opacity:.55;cursor:not-allowed;pointer-events:none}.map-wrap{position:relative;max-width:720px;margin:0 auto;border:7px solid white;box-shadow:0 8px 26px rgba(50,55,40,.1)}
+.zoom-card{max-width:620px;margin:26px auto 0;padding:28px 20px;border:1px solid var(--line);background:rgba(237,240,232,.35);box-shadow:0 8px 24px rgba(50,55,40,.06)}.zoom-icon{font-size:30px;color:var(--olive);margin-bottom:8px}.zoom-note{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:8px auto 14px}\n.zoom-credentials{font:16px/1.8 Arial,sans-serif;color:var(--muted);margin:18px auto 14px}\n.zoom-credentials strong{font-weight:700}.zoom-button{opacity:.55;cursor:not-allowed;pointer-events:none}.map-wrap{position:relative;max-width:720px;margin:0 auto;border:7px solid white;box-shadow:0 8px 26px rgba(50,55,40,.1)}
 .timeline{max-width:640px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.timeline-item{padding:18px;border-bottom:1px solid var(--line);background:rgba(237,240,232,.25)}.timeline-item strong{display:block;color:var(--olive);font-size:18px;font-weight:400;margin-bottom:5px}.timeline-item span{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.1em}
 .story{max-width:650px;margin:0 auto;line-height:1.9;color:var(--muted);font-size:16px}.couple-photo{display:block;width:min(100%,600px);max-height:520px;object-fit:cover;margin:25px auto;border:8px solid white;box-shadow:0 10px 30px rgba(50,55,40,.12)}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}.gallery-item{position:relative;margin:0;background:#fff;border:1px solid var(--line);padding:5px}.gallery-item img{display:block;width:100%;height:190px;object-fit:cover;cursor:zoom-in}.gallery-empty{color:var(--muted);font:14px Arial,sans-serif;padding:20px}.gallery-delete{margin:8px 0 2px;padding:8px 10px;font-size:9px}.gallery-upload{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
@@ -251,7 +251,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
    <div class="envelope-flap"></div>
    <button class="wax" id="waxSeal" type="button" aria-label="Open the wedding invitation">S &amp; H</button>
   </div>
-  <div class="envelope-label" id="envelopeHint" data-en="Tap the envelope to open our invitation" data-am="ግብዣውን ለመክፈት ፖስታውን ይንኩ" data-om="Affeerraa keenya banuuf poosticha tuqaa">Tap the envelope to open our invitation</div>
+  <div class="envelope-label" id="envelopeHint" data-en="Tap the envelope to open our invitation" data-am="ግብዣውን ለመክፈት ፖስታውን ይንኩ" data-om="Affeerraa keenya banuuf envelopicha tuqaa">Tap the envelope to open our invitation</div>
  </div>
 </div>
 <main class="site-shell"><div class="site-content">
@@ -275,10 +275,8 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <div class="eyebrow" data-en="Celebrate with us online" data-am="ከእኛ ጋር በኦንላይን ያክብሩ">Celebrate with us online</div>
   <h2 data-en="Join us on Zoom" data-am="በZoom ይቀላቀሉን">Join us on Zoom</h2>
   <div class="zoom-card">
-   <div class="zoom-icon" aria-hidden="true">✧</div>
-   <p class="zoom-note" data-en="Join Zoom Meeting" data-am="የZoom ስብሰባን ይቀላቀሉ" data-om="Walga'ii Zoom irratti makamaa">Join Zoom Meeting</p>
    <a class="button" id="zoomJoinButton" href="https://jworg.zoom.us/j/88690773432" target="_blank" rel="noopener noreferrer" data-en="Join Zoom Meeting" data-am="የZoom ስብሰባን ይቀላቀሉ" data-om="Walga'ii Zoom irratti makamaa">Join Zoom Meeting</a>
-   <p class="zoom-note"><strong>Meeting ID:</strong> 886 9077 3432<br><strong>Passcode:</strong> 222929</p>
+   <p class="zoom-credentials"><strong>Meeting ID:</strong> 886 9077 3432<br><strong>Passcode:</strong> 222929</p>
   </div>
  </section>
  </section>
@@ -292,7 +290,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <div class="eyebrow" data-en="Find the venue" data-am="የሰርጉን ቦታ ያግኙ" data-om="Bakka argadhaa">Find the venue</div>
   <h2 data-en="Location" data-am="አድራሻ" data-om="Teessoo">Location</h2>
   <p class="lead">Addis Ababa, Ethiopia</p>
-  <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=https%3A%2F%2Fmaps.app.goo.gl%2FDcNCCCn3nf668vcr7&z=17&output=embed"></iframe></div>
+  <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sefereselam+Kingdom+Hall,+Addis+Ababa,+Ethiopia&z=17&output=embed"></iframe></div>
   <a class="button" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/DcNCCCn3nf668vcr7" data-en="Open directions in Google Maps" data-am="አቅጣጫውን በGoogle Maps ይመልከቱ">Open directions in Google Maps</a>
  </section>
  <section class="section" id="wishes">
@@ -387,8 +385,8 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
  'YOU ARE WARMLY INVITED TO':'Kabajaan affeeramtaniittu','Wedding':'Cidha','Tap the envelope to open our invitation':'Affeerraa keenya banuuf envelopicha tuqaa',
  'Request the pleasure of your company':'Kabajaan isin affeerra',
  'Days':'Guyyoota','Hours':'Sa’aatii','Minutes':'Daqiiqaa','Seconds':'Sekondii',
- 'The celebration':'Ayyaana cidhaa','The Venue':'Bakka cidhaa','Wedding Details':'Odeeffannoo cidhaa','Venue':'Bakka','Time':'Yeroo','Ceremony':'Sirna gaa’elaa','Location':'Teessoo',
- 'Sefereselam Kingdom Hall':'Galma Mootummaa Sefereselam',
+ 'The celebration':'Cidha gaa'elaa','The Venue':'Bakka cidhaa','Wedding Details':'Odeeffannoo cidhaa','Venue':'Bakka','Time':'Yeroo','Ceremony':'Sirna gaa’elaa','Location':'Teessoo',
+ 'Sefereselam Kingdom Hall':'Galma Walga'ii Sefereselam',
  'Open directions in Google Maps':'Kallattii Google Maps irratti ilaalaa',
  'Celebrate with us online':'Nu wajjin toora interneetii irratti kabajaa',
  'Join us on Zoom':'Zoom irratti nu waliin ta’aa',
@@ -398,12 +396,12 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
  'We look forward to celebrating this beautiful day with you.':'Guyyaa bareedaa kana isin waliin kabajuuf hawwii guddaa qabna.',
  'Wedding ceremony':'Sirna gaa’elaa',
  'Memories to share':'Yaadannoowwan waliin qooddannu','Our Photo Gallery':'Kuusaa suuraa keenya',
- 'A note from the heart':'Ergaa garaa keessaa','Send us your wishes':'Ergaa gaarii nuuf ergaa',
+ 'A note from the heart':'Ergaa garaa keessaa','Send us your wishes':'Ergaa keessan nuuf ergaa',
  'We would love to hear your kind wishes. Messages are private and can only be viewed by Samuel and Hawi unless they choose to share them.':'Ergaa gaarii keessan dhaga’uun nu gammachiisa. Ergaawwan kun dhuunfaa dha; Samuel fi Hawi qofa arguu danda’u.',
- 'Send your wishes':'Ergaa keessan ergaa',
+ 'Send your wishes':'Yaada keessan nuuf ergaa',
  'No email address or account is needed to send a wish.':'Ergaa erguuf email yookaan account hin barbaachisu.',
- 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Sanduuqa ergaa hiriyyaa gaa’elaa',
- 'This area is for Samuel and Hawi only.':'Kutaan kun Samuel fi Hawi qofaaf.',
+ 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Saanduqa ergaa hiriyoota gaa’elaa',
+ 'This area is for Samuel and Hawi only.':'Kutaan kun Samuel fi Hawi qofaafi.',
  'We look forward to sharing this special day with you.':'Guyyaa addaa kana isin waliin qooddachuuf hawwii guddaa qabna.'
  };
  const placeholders={
