@@ -41,7 +41,7 @@ button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px)
 .countdown{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);margin:clamp(58px,10vh,100px) auto 8px}.countdown div{min-width:52px}.countdown strong{display:block;color:var(--olive);font-size:30px;font-weight:400}.countdown small{display:block;color:var(--muted);font:9px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-top:5px}
 .button{display:inline-block;margin:12px 6px 4px;padding:13px 21px;border:1px solid var(--olive);color:var(--olive);background:transparent;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font:10px Arial,sans-serif;cursor:pointer;transition:.2s}.button:hover{background:var(--olive);color:white}.button:disabled{opacity:.55;cursor:wait}
 .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:700px;margin:28px auto}.detail{padding:22px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(237,240,232,.32)}.detail h3{font:10px Arial,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;margin:0 0 10px}.detail p{margin:0;font-size:18px;line-height:1.6}
-.map-frame{width:100%;height:330px;border:0;display:block;margin:25px auto 12px;filter:saturate(.75);pointer-events:none}.map-open-link{position:absolute;z-index:2;top:43px;left:18px;display:inline-block;padding:10px 14px;border-radius:3px;background:#fff;color:#3976ad;text-decoration:none;font:600 14px Arial,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.24)}
+.map-frame{width:100%;height:330px;border:0;display:block;margin:25px auto 12px;filter:saturate(.75);pointer-events:auto}.map-open-link{position:absolute;z-index:2;top:43px;left:18px;display:inline-block;padding:10px 14px;border-radius:3px;background:#fff;color:#3976ad;text-decoration:none;font:600 14px Arial,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.24)}
 .zoom-card{max-width:620px;margin:26px auto 0;padding:28px 20px;border:1px solid var(--line);background:rgba(237,240,232,.35);box-shadow:0 8px 24px rgba(50,55,40,.06)}.zoom-icon{font-size:30px;color:var(--olive);margin-bottom:8px}.zoom-note{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:8px auto 14px}.zoom-button{opacity:.55;cursor:not-allowed;pointer-events:none}.map-wrap{position:relative;max-width:720px;margin:0 auto;border:7px solid white;box-shadow:0 8px 26px rgba(50,55,40,.1)}
 .timeline{max-width:640px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.timeline-item{padding:18px;border-bottom:1px solid var(--line);background:rgba(237,240,232,.25)}.timeline-item strong{display:block;color:var(--olive);font-size:18px;font-weight:400;margin-bottom:5px}.timeline-item span{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.1em}
 .story{max-width:650px;margin:0 auto;line-height:1.9;color:var(--muted);font-size:16px}.couple-photo{display:block;width:min(100%,600px);max-height:520px;object-fit:cover;margin:25px auto;border:8px solid white;box-shadow:0 10px 30px rgba(50,55,40,.12)}
@@ -216,6 +216,10 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 .gold-rings:before{left:3px;transform:rotate(-24deg);z-index:2}
 .gold-rings:after{left:35px;transform:rotate(24deg);z-index:1}
 
+
+/* Hide Google's built-in "Open in Maps" badge inside the cross-origin map frame. */
+.map-wrap:before{content:"";position:absolute;z-index:3;top:16px;left:14px;width:230px;height:62px;background:#fffdf9;pointer-events:none}
+.map-frame{pointer-events:auto;touch-action:pan-x pan-y}
 </style><style>
 
 /* Final layout refinements: card starts fully inside envelope and rises on tap. */
@@ -274,8 +278,9 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <h2 data-en="Join us on Zoom" data-am="በZoom ይቀላቀሉን">Join us on Zoom</h2>
   <div class="zoom-card">
    <div class="zoom-icon" aria-hidden="true">✧</div>
-   <p class="zoom-note" data-en="The Zoom meeting link will be added here." data-am="የZoom ስብሰባ ሊንክ እዚህ ይጨመራል።">The Zoom meeting link will be added here.</p>
-   <a class="button zoom-button" id="zoomJoinButton" href="#zoom" aria-disabled="true" tabindex="-1" data-en="Join Zoom Meeting" data-am="የZoom ስብሰባን ይቀላቀሉ">Join Zoom Meeting</a>
+   <p class="zoom-note" data-en="Join Zoom Meeting" data-am="የZoom ስብሰባን ይቀላቀሉ" data-om="Walga'ii Zoom irratti makamaa">Join Zoom Meeting</p>
+   <a class="button" id="zoomJoinButton" href="https://jworg.zoom.us/j/88690773432" target="_blank" rel="noopener noreferrer" data-en="Join Zoom Meeting" data-am="የZoom ስብሰባን ይቀላቀሉ" data-om="Walga'ii Zoom irratti makamaa">Join Zoom Meeting</a>
+   <p class="zoom-note"><strong>Meeting ID:</strong> 886 9077 3432<br><strong>Passcode:</strong> 222929</p>
   </div>
  </section>
  </section>
