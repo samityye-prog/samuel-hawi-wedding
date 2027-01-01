@@ -175,8 +175,10 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 .countdown-next .countdown{margin:0 auto;gap:clamp(12px,4vw,34px)}
 .countdown-next .countdown strong{font-size:30px}
 @media(max-width:600px){#home .full-hero-photo{object-position:center 56%}#home .full-hero-content{padding:100px 12px 24px}#home .full-hero-names{font-size:clamp(46px,12vw,72px)}#home .full-hero-date{font-size:22px;margin-top:0}#home .cover-place{font-size:21px}#home .page-language-cover{top:18px;left:18px;padding:10px 12px;min-width:120px}.countdown-next{padding:28px 12px}}
-/* Keep the invitation content ready underneath the opening envelope. */
-.site-shell{opacity:1!important;transform:none!important;animation:none!important}
+/* Keep the invitation page hidden until the envelope has opened. */
+.site-shell{opacity:0!important;transform:translateY(22px) scale(.985)!important;animation:none!important;pointer-events:none;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)!important}
+body.invitation-open .site-shell{opacity:1!important;transform:none!important;pointer-events:auto}
+.envelope-screen.dismissed{display:none!important}
 
 /* Make the envelope instruction box only as wide as its text. */
 .envelope-label{width:fit-content;max-width:100%;padding:9px 22px;margin-left:auto;margin-right:auto;}
@@ -342,16 +344,19 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
  function openInvite(){
   if(invitationStarted)return;
   invitationStarted=true;
-  seal.disabled=true;
   env.classList.add('opened');
-  if(hint)hint.textContent=({en:'YOUR INVITATION IS OPENING…',am:'ግብዣው እየተከፈተ ነው…',om:'Affeerraan keessan banamaa jira…'})[language]||'YOUR INVITATION IS OPENING…';
+  if(seal)seal.disabled=true;
+  try{
+   const currentLanguage=(typeof language!=='undefined'&&language)?language:'en';
+   if(hint)hint.textContent=({en:'YOUR INVITATION IS OPENING…',am:'ግብዣው እየተከፈተ ነው…',om:'Affeerraan keessan banamaa jira…'})[currentLanguage]||'YOUR INVITATION IS OPENING…';
+  }catch(_){if(hint)hint.textContent='YOUR INVITATION IS OPENING…';}
   window.setTimeout(()=>{
    document.body.classList.add('invitation-open');
    screen.classList.add('dismissed');
   },1250);
   window.setTimeout(()=>{
    screen.setAttribute('aria-hidden','true');
-   screen.style.display='none';
+   screen.style.setProperty('display','none','important');
   },2300);
  }
  seal.addEventListener('click',e=>{e.stopPropagation();openInvite();});
@@ -385,13 +390,13 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
  'YOU ARE WARMLY INVITED TO':'Kabajaan affeeramtaniittu','Wedding':'Cidha','Tap the envelope to open our invitation':'Affeerraa keenya banuuf envelopicha tuqaa',
  'Request the pleasure of your company':'Kabajaan isin affeerra',
  'Days':'Guyyoota','Hours':'Sa’aatii','Minutes':'Daqiiqaa','Seconds':'Sekondii',
- 'The celebration':'Cidha gaa'elaa','The Venue':'Bakka cidhaa','Wedding Details':'Odeeffannoo cidhaa','Venue':'Bakka','Time':'Yeroo','Ceremony':'Sirna gaa’elaa','Location':'Teessoo',
+ 'The celebration':'Ayyaana cidhaa','The Venue':'Bakka cidhaa','Wedding Details':'Odeeffannoo cidhaa','Venue':'Bakka','Time':'Yeroo','Ceremony':'Sirna gaa’elaa','Location':'Teessoo',
  'Sefereselam Kingdom Hall':'Galma Walga'ii Sefereselam',
  'Open directions in Google Maps':'Kallattii Google Maps irratti ilaalaa',
  'Celebrate with us online':'Nu wajjin toora interneetii irratti kabajaa',
  'Join us on Zoom':'Zoom irratti nu waliin ta’aa',
  'The Zoom meeting link will be added here.':'Linkiin walga’ii Zoom asitti ni dabalama.',
- 'Join Zoom Meeting':'Walga’ii Zoom irratti argamaa',
+ 'Join Zoom Meeting':'Walga’ii Zoom irratti hirmaadhaa',
  'Save the moments':'Yeroo kana yaadadhaa','Wedding Day':'Guyyaa cidhaa',
  'We look forward to celebrating this beautiful day with you.':'Guyyaa bareedaa kana isin waliin kabajuuf hawwii guddaa qabna.',
  'Wedding ceremony':'Sirna gaa’elaa',
@@ -399,9 +404,9 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
  'A note from the heart':'Ergaa garaa keessaa','Send us your wishes':'Ergaa keessan nuuf ergaa',
  'We would love to hear your kind wishes. Messages are private and can only be viewed by Samuel and Hawi unless they choose to share them.':'Ergaa gaarii keessan dhaga’uun nu gammachiisa. Ergaawwan kun dhuunfaa dha; Samuel fi Hawi qofa arguu danda’u.',
  'Send your wishes':'Ergaa keessan ergaa',
- 'No email address or account is needed to send a wish.':'Ergaa erguuf email ykn account hin barbaachisu.',
- 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Saanduqa ergaa hiriyoota gaa’elaa',
- 'This area is for Samuel and Hawi only.':'Kutaan kun Samuel fi Hawi qofaaf.',
+ 'No email address or account is needed to send a wish.':'Ergaa erguuf email yookaan account hin barbaachisu.',
+ 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Sanduuqa ergaa hiriyoota gaa’elaa',
+ 'This area is for Samuel and Hawi only.':'Kutaan kun Samuel fi Hawi qofaafi.',
  'We look forward to sharing this special day with you.':'Guyyaa addaa kana isin waliin qooddachuuf hawwii guddaa qabna.'
  };
  const placeholders={
