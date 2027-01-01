@@ -66,13 +66,13 @@ button,input,textarea{font:inherit}.site-shell{width:min(980px,calc(100% - 24px)
 .cover-rule{position:relative;z-index:1;width:100px;height:1px;background:linear-gradient(90deg,transparent,#d8b96f,transparent);margin:0 auto 26px}
 .envelope{position:relative;z-index:2;width:min(330px,78vw);height:clamp(145px,38vw,190px);margin:auto auto 0;background:linear-gradient(145deg,#263e69,#142744);border:1px solid rgba(216,188,125,.75);border-radius:5px;box-shadow:0 18px 35px rgba(0,0,0,.34);transform-style:preserve-3d;overflow:visible;transition:transform .8s cubic-bezier(.2,.7,.2,1);touch-action:manipulation;cursor:pointer}
 .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#365a8a,#1d355b);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);z-index:2;pointer-events:none}
-.letter-preview{display:flex!important;position:absolute;left:8%;right:8%;bottom:8%;height:88%;z-index:1;background:linear-gradient(180deg,#fffaf0,#eee1c9);border:1px solid rgba(207,178,115,.8);box-shadow:0 5px 16px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#24395d;transform:translateY(28%);transition:transform 1.1s cubic-bezier(.18,.72,.2,1) .1s}
+.letter-preview{display:flex!important;position:absolute;left:8%;right:8%;bottom:8%;height:88%;z-index:1;background:linear-gradient(180deg,#fffaf0,#eee1c9);border:1px solid rgba(207,178,115,.8);box-shadow:0 5px 16px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#24395d;transform:translateY(0);transition:transform 1.1s cubic-bezier(.18,.72,.2,1) .1s}
 .letter-preview .letter-flower{font-size:18px;color:#b28d4c}.letter-preview strong{font:clamp(18px,5vw,24px) Georgia,serif;font-weight:400}.letter-preview small{font:8px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#927c57}
 .envelope-flap{position:absolute;top:0;left:0;width:100%;height:58%;background:linear-gradient(145deg,#41699a,#203b65);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(0deg);transform-style:preserve-3d;backface-visibility:hidden;transition:transform 1s cubic-bezier(.2,.7,.2,1);z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
 .wax{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;padding:0;border:3px solid #f0d58d;background:radial-gradient(circle at 34% 28%,#ffe89b,#c99d3f 68%,#8d6427);color:#59431f;display:grid;place-items:center;font:12px Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.32),inset 0 1px 4px rgba(255,255,255,.65);cursor:pointer;transition:transform .45s ease,opacity .4s ease;-webkit-tap-highlight-color:transparent}
 .wax:focus-visible{outline:3px solid #fff0c8;outline-offset:5px}.wax:active{transform:translate(-50%,-50%) scale(.94)}
 .envelope-label{position:relative;z-index:1;display:block;width:auto;height:auto;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#f2e7d6;font:11px Arial,sans-serif;letter-spacing:.12em;margin:22px 0 10px}
-.envelope.opened{transform:translateY(-10px) scale(1.025)}.envelope.opened .envelope-flap{transform:rotateX(180deg)}.envelope.opened .letter-preview{z-index:3;transform:translateY(-72%)}.envelope.opened .wax{transform:translate(-50%,-50%) scale(1.5) rotate(-12deg);opacity:0}
+.envelope.opened{transform:translateY(-10px) scale(1.025)}.envelope.opened .envelope-flap{transform:rotateX(180deg)}.envelope.opened .letter-preview{z-index:3;transform:translateY(-78%)}.envelope.opened .wax{transform:translate(-50%,-50%) scale(1.5) rotate(-12deg);opacity:0}
 @media(max-width:600px){.envelope-screen{padding:12px}.envelope-card{min-height:calc(100dvh - 40px);padding:clamp(34px,7vh,62px) 20px 30px;border-radius:30px;gap:0}.envelope-intro{font-size:9px;letter-spacing:.25em;margin:14px 0 22px}.cover-names{font-size:clamp(55px,13vw,76px)}.cover-title{margin:19px 0 9px}.cover-date{font-size:10px;letter-spacing:.2em}.envelope{width:min(330px,78vw);height:clamp(145px,39vw,175px)}.wax{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.envelope-screen,.envelope,.envelope-flap,.letter-preview,.wax{transition-duration:.01ms!important}}
 /* Smooth reveal after the envelope is opened */
@@ -216,7 +216,24 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 .gold-rings:before{left:3px;transform:rotate(-24deg);z-index:2}
 .gold-rings:after{left:35px;transform:rotate(24deg);z-index:1}
 
-</style></head>
+</style><style>
+
+/* Final layout refinements: card starts fully inside envelope and rises on tap. */
+.letter-preview{z-index:1!important;transform:translateY(0)!important}
+.envelope.opened .letter-preview{z-index:3!important;transform:translateY(-78%)!important}
+.envelope-label{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto!important}
+.map-open-link{display:none!important}
+.map-wrap{touch-action:pan-x pan-y;overscroll-behavior:contain}
+.map-frame{display:block;width:100%;height:clamp(320px,75vw,480px);border:0;touch-action:pan-x pan-y;pointer-events:auto}
+#location>.button{display:block;width:fit-content;max-width:100%;margin:22px auto 4px;padding:16px 25px;background:var(--olive);color:#fffdf5;border:2px solid var(--olive);font-size:12px;font-weight:700;letter-spacing:.14em;box-shadow:0 5px 14px rgba(39,55,43,.22);border-radius:2px}
+#location>.button:hover{background:#394b36;color:#fff}
+#venue .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;max-width:700px;margin:28px auto;padding:10px;border:1px solid rgba(116,126,94,.45);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(226,232,218,.85));box-shadow:0 8px 24px rgba(50,55,40,.09)}
+#venue .detail{background:transparent!important;border:0!important;padding:22px 18px}
+#venue .detail+ .detail{border-left:1px solid rgba(116,126,94,.3)!important}
+@media(max-width:600px){#venue .details{grid-template-columns:1fr}#venue .detail+.detail{border-left:0!important;border-top:1px solid rgba(116,126,94,.3)!important}.map-frame{height:360px}}
+
+</style>
+</head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
  <div class="envelope-card">
@@ -272,7 +289,7 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
   <div class="eyebrow" data-en="Find the venue" data-am="የሰርጉን ቦታ ያግኙ" data-om="Bakka argadhaa">Find the venue</div>
   <h2 data-en="Location" data-am="አድራሻ" data-om="Teessoo">Location</h2>
   <p class="lead">Addis Ababa, Ethiopia</p>
-  <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sefereselam%20Kingdom%20Hall%2C%20Addis%20Ababa&output=embed"></iframe><a class="map-open-link" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/gAJM1TQ1TjmaSn9b8">Open in Maps ↗</a></div>
+  <div class="map-wrap"><iframe class="map-frame" title="Map showing the wedding venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sefereselam%20Kingdom%20Hall%2C%20Addis%20Ababa%2C%20Ethiopia&z=16&output=embed"></iframe></div>
   <a class="button" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/gAJM1TQ1TjmaSn9b8" data-en="Open directions in Google Maps" data-am="አቅጣጫውን በGoogle Maps ይመልከቱ">Open directions in Google Maps</a>
  </section>
  <section class="section" id="wishes">
