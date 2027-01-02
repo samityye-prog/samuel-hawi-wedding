@@ -253,7 +253,7 @@ body.invitation-open .site-shell{opacity:1!important;transform:none!important;po
    <div class="envelope-flap"></div>
    <button class="wax" id="waxSeal" type="button" aria-label="Open the wedding invitation">S &amp; H</button>
   </div>
-  <div class="envelope-label" id="envelopeHint" data-en="Tap the envelope to open our invitation" data-am="ግብዣውን ለመክፈት ፖስታውን ይንኩ" data-om="Affeerraa keenya banuuf envelopicha tuqaa">Tap the envelope to open our invitation</div>
+  <div class="envelope-label" id="envelopeHint" data-en="Tap the envelope to open our invitation" data-am="ግብዣውን ለመክፈት ፖስታውን ይንኩ" data-om="Affeerraa keenya banuuf poosticha tuqaa">Tap the envelope to open our invitation</div>
  </div>
 </div>
 <main class="site-shell"><div class="site-content">
@@ -266,7 +266,7 @@ body.invitation-open .site-shell{opacity:1!important;transform:none!important;po
     <div class="gold-rings" aria-hidden="true">♧</div>
     <h1 class="full-hero-names"><span>Samuel Taye</span><span class="full-hero-amp">&amp;</span><span>Hawi Regasa</span></h1>
    </div>
-   <div class="cover-date-location"><p class="full-hero-date">January 16, 2027</p><p class="cover-place">Addis Ababa</p></div>
+   <div class="cover-date-location"><p class="full-hero-date" data-en="January 16, 2027" data-am="January 16, 2027" data-om="Amajjii 16, 2027">January 16, 2027</p><p class="cover-place">Addis Ababa</p></div>
   </div>
  </section>
  <section class="countdown-next" aria-label="Countdown to the wedding"><div class="eyebrow" data-en="Counting down to our day" data-am="እስከ ልዩ ቀናችን ቀናት" data-om="Guyyaa keenyaaf lakkaa'aa">Counting down to our day</div><div class="countdown" id="weddingCountdown"><div><strong id="countDays">--</strong><small data-en="Days" data-am="ቀናት" data-om="Guyyoota">Days</small></div><div><strong id="countHours">--</strong><small data-en="Hours" data-am="ሰዓታት" data-om="Sa’aatii">Hours</small></div><div><strong id="countMinutes">--</strong><small data-en="Minutes" data-am="ደቂቃዎች" data-om="Daqiiqaa">Minutes</small></div><div><strong id="countSeconds">--</strong><small data-en="Seconds" data-am="ሰከንዶች" data-om="Sekondii">Seconds</small></div></div></section>
@@ -303,7 +303,7 @@ body.invitation-open .site-shell{opacity:1!important;transform:none!important;po
  <section class="section" id="publishedWishes" hidden><div class="eyebrow">Kind words from our guests</div><h2>Wedding wishes</h2><div class="public-wishes" id="publicWishList"></div></section>
  <section class="section" id="coupleInbox">
   <div class="eyebrow" data-en="Private access" data-am="የግል መግቢያ">Private access</div><h2 data-en="Couple's message inbox" data-am="የጥንዶቹ መልዕክት ሳጥን">Couple's message inbox</h2><p class="lead" data-en="This area is for Samuel and Hawi only." data-am="ይህ ክፍል ለሳሙኤልና ለሃዊ ብቻ ነው።">This area is for Samuel and Hawi only.</p>
-  <form id="loginForm"><input class="field" id="ownerEmail" type="email" autocomplete="username" placeholder="Your email address" required><input class="field" id="ownerPassword" type="password" autocomplete="current-password" placeholder="Supabase password" required><button class="button" type="submit" id="loginButton">Sign in to read wishes</button></form>
+  <form id="loginForm"><input class="field" id="ownerEmail" type="email" autocomplete="username" placeholder="Your email address" required><input class="field" id="ownerPassword" type="password" autocomplete="current-password" placeholder="Supabase password" required><button class="button" type="submit" id="loginButton" data-en="Sign in to read wishes" data-am="Sign in to read wishes" data-om="ERGAA DUBBISUUF GALAA">Sign in to read wishes</button></form>
   <div id="adminPanel" class="admin-panel"><p id="signedInAs" class="small-note"></p><button class="button" type="button" id="refreshWishes">Refresh messages</button><button class="button" type="button" id="signOut">Sign out</button>
    <div class="gallery-upload"><h3 style="font-weight:400;color:#596447">Manage photo gallery</h3><p class="small-note" style="margin-left:0">Choose one or more photos. Only signed-in wedding owners can upload or delete gallery photos.</p><input class="field" id="photoFiles" type="file" accept="image/*" multiple><button class="button" type="button" id="uploadPhotos">Upload selected photos</button><p class="status" id="uploadStatus" aria-live="polite"></p></div>
    <div id="wishList" aria-live="polite"></div>
@@ -387,25 +387,25 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
  const selectors=[document.getElementById('coverLanguage'),document.getElementById('pageLanguage')].filter(Boolean);
  let language='en';
  const om={
- 'YOU ARE WARMLY INVITED TO':'Kabajaan affeeramtaniittu','Wedding':'Cidha','Tap the envelope to open our invitation':'Affeerraa keenya banuuf envelopicha tuqaa',
+ 'YOU ARE WARMLY INVITED TO':'Kabajaan affeeramtaniittu','Wedding':'Cidha','Tap the envelope to open our invitation':'Affeerraa keenya banuuf poosticha tuqaa',
  'Request the pleasure of your company':'Kabajaan isin affeerra',
  'Days':'Guyyoota','Hours':'Sa’aatii','Minutes':'Daqiiqaa','Seconds':'Sekondii',
  'The celebration':'Ayyaana cidhaa','The Venue':'Bakka cidhaa','Wedding Details':'Odeeffannoo cidhaa','Venue':'Bakka','Time':'Yeroo','Ceremony':'Sirna gaa’elaa','Location':'Teessoo',
- 'Sefereselam Kingdom Hall':'Galma Mootummaa Sefereselam',
+ 'Sefereselam Kingdom Hall':'Galma Walga\'ii Sefereselam',
  'Open directions in Google Maps':'Kallattii Google Maps irratti ilaalaa',
  'Celebrate with us online':'Nu wajjin toora interneetii irratti kabajaa',
- 'Join us on Zoom':'Zoom irratti nu waliin ta’aa',
+ 'Join us on Zoom':'Zoom irratti hordofaa',
  'The Zoom meeting link will be added here.':'Linkiin walga’ii Zoom asitti ni dabalama.',
- 'Join Zoom Meeting':'Walga’ii Zoom irratti makamaa',
+ 'Join Zoom Meeting':'ZOOM IRRATTI SEENI',
  'Save the moments':'Yeroo kana yaadadhaa','Wedding Day':'Guyyaa cidhaa',
  'We look forward to celebrating this beautiful day with you.':'Guyyaa bareedaa kana isin waliin kabajuuf hawwii guddaa qabna.',
  'Wedding ceremony':'Sirna gaa’elaa',
  'Memories to share':'Yaadannoowwan waliin qooddannu','Our Photo Gallery':'Kuusaa suuraa keenya',
- 'A note from the heart':'Ergaa garaa keessaa','Send us your wishes':'Ergaa gaarii nuuf ergaa',
- 'We would love to hear your kind wishes. Messages are private and can only be viewed by Samuel and Hawi unless they choose to share them.':'Ergaa gaarii keessan dhaga’uun nu gammachiisa. Ergaawwan kun dhuunfaa dha; Samuel fi Hawi qofa arguu danda’u.',
+ 'A note from the heart':'YAADA KEESSAN','Send us your wishes':'Yaada keessan nuuf ergaa',
+ 'We would love to hear your kind wishes. Messages are private and can only be viewed by Samuel and Hawi unless they choose to share them.':'Yaada keessan dhaga\'uun nu gammachiisa. Ergaawwan kun dhuunfaadha; Samuel fi Hawi qofatu arguu danda\'a.',
  'Send your wishes':'Ergaa keessan ergaa',
  'No email address or account is needed to send a wish.':'Ergaa erguuf email yookaan account hin barbaachisu.',
- 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Sanduuqa ergaa hiriyyaa gaa’elaa',
+ 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Saanduqa ergaa hiriyoota gaa\'elaa',
  'This area is for Samuel and Hawi only.':'Kutaan kun Samuel fi Hawi qofaaf.',
  'We look forward to sharing this special day with you.':'Guyyaa addaa kana isin waliin qooddachuuf hawwii guddaa qabna.'
  };
