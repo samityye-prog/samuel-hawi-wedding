@@ -238,6 +238,18 @@ body.invitation-open .site-shell{visibility:visible!important;opacity:1!importan
 @media(max-width:600px){#venue .details{grid-template-columns:1fr}#venue .detail+.detail{border-left:0!important;border-top:1px solid rgba(116,126,94,.3)!important}.map-frame{height:360px}}
 
 </style>
+
+<style id="envelope-final-fix">
+/* Keep the invitation paper physically inside the envelope until the cover opens. */
+.envelope{overflow:hidden!important;isolation:isolate;touch-action: manipulation;cursor:pointer;}
+.envelope .letter-preview{left:7%!important;right:7%!important;top:9%!important;bottom:9%!important;height:auto!important;min-height:0!important;z-index:1!important;transform:translateY(0)!important;transition:opacity .45s ease,transform .65s ease!important;}
+.envelope:before{z-index:2!important;pointer-events:none!important;}
+.envelope .envelope-flap{z-index:4!important;pointer-events:none!important;}
+.envelope .wax{z-index:5!important;pointer-events:none!important;}
+.envelope.opened .letter-preview{z-index:1!important;transform:translateY(0)!important;opacity:.25!important;}
+.envelope.opened .envelope-flap{transform:rotateX(180deg)!important;}
+.envelope-label{position:relative;z-index:10;}
+</style>
 </head>
 <body>
 <div class="envelope-screen" id="envelopeScreen">
@@ -339,96 +351,38 @@ const{data:sessionData}=await client.auth.getSession();if(sessionData.session)aw
 (function(){
  const screen=document.getElementById('envelopeScreen');
  const env=document.getElementById('envelope');
- const seal=document.getElementById('waxSeal');
  const hint=document.getElementById('envelopeHint');
- if(!screen||!env||!seal)return;
- let invitationStarted=false;
- function openInvite(){
-  if(invitationStarted)return;
-  invitationStarted=true;
-  env.classList.add('opened');
-  if(seal)seal.disabled=true;
-  try{
-   const currentLanguage=(typeof language!=='undefined'&&language)?language:'en';
-   if(hint)hint.textContent=({en:'YOUR INVITATION IS OPENING…',am:'ግብዣው እየተከፈተ ነው…',om:'Affeerraan keessan banamaa jira…'})[currentLanguage]||'YOUR INVITATION IS OPENING…';
-  }catch(_){if(hint)hint.textContent='YOUR INVITATION IS OPENING…';}
-  window.setTimeout(()=>{
-   document.body.classList.add('invitation-open');
-   screen.classList.add('dismissed');
-  },1250);
-  window.setTimeout(()=>{
-   screen.setAttribute('aria-hidden','true');
-   screen.style.setProperty('display','none','important');
-  },2300);
+ if(!screen||!env)return;
+ let started=false;
+ function openInvitation(){
+   if(started)return;
+   started=true;
+   env.classList.add('opened');
+   env.setAttribute('aria-disabled','true');
+   if(hint) hint.textContent='YOUR INVITATION IS OPENING…';
+   // Reveal the next page after the flap has visibly opened.
+   window.setTimeout(function(){
+     document.body.classList.add('invitation-open');
+     screen.classList.add('dismissed');
+   },850);
+   window.setTimeout(function(){
+     screen.setAttribute('aria-hidden','true');
+     screen.style.display='none';
+   },1900);
  }
- seal.addEventListener('click',e=>{e.stopPropagation();openInvite();});
- env.addEventListener('click',openInvite);
- env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
- seal.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
- // Reveal each invitation section as it enters the screen, with a gentle stagger for its contents.
+ env.addEventListener('click',function(e){e.preventDefault();openInvitation();});
+ env.addEventListener('touchend',function(e){e.preventDefault();openInvitation();},{passive:false});
+ env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation();}});
+ // The decorative seal must not intercept taps from the envelope.
+ const seal=document.getElementById('waxSeal');
+ if(seal){seal.style.pointerEvents='none';}
  document.body.classList.add('motion-ready');
- const motionSections=[...document.querySelectorAll('.site-content .section')];
- motionSections.forEach(section=>section.classList.add('section-motion'));
+ const sections=[...document.querySelectorAll('.site-content .section')];
+ sections.forEach(section=>section.classList.add('section-motion'));
  if('IntersectionObserver' in window){
-  const revealObserver=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target);}});
-  },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
-  motionSections.forEach(section=>revealObserver.observe(section));
- }else{motionSections.forEach(section=>section.classList.add('in-view'));}
- const countdownTarget=new Date('2027-01-16T15:00:00+03:00').getTime();
- function updateWeddingCountdown(){
-  const remaining=Math.max(0,countdownTarget-Date.now());
-  const days=Math.floor(remaining/86400000);
-  const hours=Math.floor((remaining%86400000)/3600000);
-  const minutes=Math.floor((remaining%3600000)/60000);
-  const seconds=Math.floor((remaining%60000)/1000);
-  const values={countDays:days,countHours:String(hours).padStart(2,'0'),countMinutes:String(minutes).padStart(2,'0'),countSeconds:String(seconds).padStart(2,'0')};
-  Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
+   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+   sections.forEach(section=>observer.observe(section));
  }
- updateWeddingCountdown();window.setInterval(updateWeddingCountdown,1000);
- const selectors=[document.getElementById('coverLanguage'),document.getElementById('pageLanguage')].filter(Boolean);
- let language='en';
- const om={
- 'YOU ARE WARMLY INVITED TO':'Kabajaan affeeramtaniittu','Wedding':'Cidha','Tap the envelope to open our invitation':'Affeerraa keenya banuuf poosticha tuqaa',
- 'Request the pleasure of your company':'Kabajaan isin affeerra',
- 'Days':'Guyyoota','Hours':'Sa’aatii','Minutes':'Daqiiqaa','Seconds':'Sekondii',
- 'The celebration':'Ayyaana cidhaa','The Venue':'Bakka cidhaa','Wedding Details':'Odeeffannoo cidhaa','Venue':'Bakka','Time':'Sa'aatii','Ceremony':'Sirna gaa’elaa','Location':'Teessoo',
- 'Sefereselam Kingdom Hall':'Galma Walga\'ii Sefereselam',
- 'Open directions in Google Maps':'Kallattii Google Maps irratti ilaalaa',
- 'Celebrate with us online':'Nu wajjin toora interneetii irratti kabajaa',
- 'Join us on Zoom':'Zoom irratti hordofaa',
- 'The Zoom meeting link will be added here.':'Linkiin walga’ii Zoom asitti ni dabalama.',
- 'Join Zoom Meeting':'ZOOM IRRATTI SEENAA',
- 'Save the moments':'Sa'aatii kana yaadadhaa','Wedding Day':'Guyyaa cidhaa',
- 'We look forward to celebrating this beautiful day with you.':'Guyyaa bareedaa kana isin waliin kabajuuf hawwii guddaa qabna.',
- 'Wedding ceremony':'Sirna gaa’elaa',
- 'Memories to share':'Yaadannoowwan waliin qooddannu','Our Photo Gallery':'Kuusaa suuraa keenya',
- 'A note from the heart':'YAADA KEESSAN','Send us your wishes':'Yaada keessan nuuf ergaa',
- 'We would love to hear your kind wishes. Messages are private and can only be viewed by Samuel and Hawi unless they choose to share them.':'Yaada keessan dhaga\'uun nu gammachiisa. Ergaawwan kun dhuunfaadha; Samuel fi Hawi qofatu arguu danda\'a.',
- 'Send your wishes':'Ergaa keessan ergaa',
- 'No email address or account is needed to send a wish.':'Ergaa erguuf email yookaan account hin barbaachisu.',
- 'Private access':'Seensa dhuunfaa',"Couple's message inbox":'Saanduqa ergaa hiriyoota gaa\'elaa',
- 'This area is for Samuel and Hawi only.':'Kutaan kun Samuel fi Hawi qofaafii.',
- 'We look forward to sharing this special day with you.':'Guyyaa addaa kana isin waliin qooddachuuf hawwii guddaa qabna.'
- };
- const placeholders={
-  guestName:{en:'Your name',am:'ስምዎ',om:'Maqaa keessan'},
-  guestMessage:{en:'Write your wedding wish...',am:'የሰርግ ምኞትዎን እዚህ ይጻፉ...',om:'Ergaa hawwii cidhaa keessan barreessaa...'},
-  ownerEmail:{en:'Your email address',am:'የኢሜይል አድራሻዎ',om:'Teessoo email keessan'},
-  ownerPassword:{en:'Supabase password',am:'የSupabase ይለፍ ቃል',om:'Password Supabase'}
- };
- function setLanguage(next){
-  language=next;document.documentElement.lang=next;
-  document.querySelectorAll('[data-en][data-am]').forEach(el=>{
-   const en=el.dataset.en;const am=el.dataset.am;
-   const value=next==='en'?en:(next==='am'?am:(el.dataset.om||om[en]||en));
-   el.textContent=value;
-  });
-  Object.entries(placeholders).forEach(([id,vals])=>{const el=document.getElementById(id);if(el)el.placeholder=vals[next]||vals.en});
-  selectors.forEach(sel=>{sel.value=next});
- }
- selectors.forEach(sel=>sel.addEventListener('change',()=>setLanguage(sel.value)));
- setLanguage('en');
 })();
 </script>
 </body></html>
