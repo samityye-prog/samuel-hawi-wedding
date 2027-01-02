@@ -177,9 +177,9 @@ body.motion-ready .section-motion:not(.in-view) .detail,body.motion-ready .secti
 .countdown-next .countdown strong{font-size:30px}
 @media(max-width:600px){#home .full-hero-photo{object-position:center 56%}#home .full-hero-content{padding:100px 12px 24px}#home .full-hero-names{font-size:clamp(46px,12vw,72px)}#home .full-hero-date{font-size:22px;margin-top:0}#home .cover-place{font-size:21px}#home .page-language-cover{top:18px;left:18px;padding:10px 12px;min-width:120px}.countdown-next{padding:28px 12px}}
 /* Keep the invitation page hidden until the envelope has opened. */
-.site-shell{opacity:0!important;transform:translateY(22px) scale(.985)!important;animation:none!important;pointer-events:none;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)!important}
-body.invitation-open .site-shell{opacity:1!important;transform:none!important;pointer-events:auto}
-.envelope-screen.dismissed{display:none!important}
+.site-shell{visibility:hidden!important;opacity:0!important;transform:translateY(22px) scale(.985)!important;animation:none!important;pointer-events:none;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s linear 1.1s!important}
+body.invitation-open .site-shell{visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s!important}
+.envelope-screen.dismissed{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 
 /* Make the envelope instruction box only as wide as its text. */
 .envelope-label{width:fit-content;max-width:100%;padding:9px 22px;margin-left:auto;margin-right:auto;}
@@ -224,7 +224,7 @@ body.invitation-open .site-shell{opacity:1!important;transform:none!important;po
 </style><style>
 
 /* Final layout refinements: card starts fully inside envelope and rises on tap. */
-.letter-preview{z-index:1!important;transform:translateY(0)!important}
+.letter-preview{z-index:1!important;transform:translateY(115%)!important}
 .envelope.opened .letter-preview{z-index:3!important;transform:translateY(-78%)!important}
 .envelope-label{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto!important}
 .map-open-link{display:none!important}
